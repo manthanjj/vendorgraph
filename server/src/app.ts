@@ -29,6 +29,8 @@ export function createApp(deps: AppDeps = {}): Express {
   const vgRunner = deps.vgRunner ?? new InvestigationRunner(undefined, executor);
 
   const app = express();
+  // Behind Render/Vercel proxies: use the real client IP for rate limiting.
+  app.set("trust proxy", 1);
   app.use(cors({ origin: env.WEB_ORIGIN }));
   app.use(express.json());
 
