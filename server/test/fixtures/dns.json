@@ -1,0 +1,18 @@
+{
+  "domain": "example.com",
+  "txt": [
+    [
+      "v=spf1 -all"
+    ],
+    [
+      "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9"
+    ]
+  ],
+  "mx": [
+    {
+      "exchange": "",
+      "priority": 0
+    }
+  ],
+  "cname": []
+}
