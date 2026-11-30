@@ -7,7 +7,7 @@ import {
   type ScrapingdogClient,
 } from "./client.js";
 
-// TODO: Verify exact Scrapingdog /scrape query parameter names in Web Scraping sub-pages
+// Verified 2026-11-30 from https://www.scrapingdog.com/documentation/request-customization/ and geotargeting/
 export const SCRAPE_WAIT_PARAM = "wait";
 export const SCRAPE_PREMIUM_PARAM = "premium";
 export const SCRAPE_COUNTRY_PARAM = "country";

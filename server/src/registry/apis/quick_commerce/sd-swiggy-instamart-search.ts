@@ -1,8 +1,7 @@
 import { z } from "zod";
 import type { ApiSpec } from "../../types.js";
 
-// UNVERIFIED: Confirm exact Swiggy Instamart search credit cost from live account delta
-export const UNVERIFIED_INSTAMART_CREDITS = 5;
+// Verified 2026-11-30 via docs (/swiggy/instamart/search) and live /account delta (5 credits).
 
 const InputSchema = z.object({
   query: z.string().min(1),
@@ -28,12 +27,11 @@ export const sdSwiggyInstamartSearchSpec: ApiSpec<
   statusUrl: "https://www.scrapingdog.com/status/apis/swiggy-instamart-search-api/",
   checkedAt: "2026-11-30",
   method: "GET",
-  endpoint: "/swiggy_instamart/search",
+  endpoint: "/swiggy/instamart/search",
   auth: "query_api_key",
   input: InputSchema,
   sampleInput: { query: "tata salt 1kg", pincode: "302001" },
-  creditCost: () => UNVERIFIED_INSTAMART_CREDITS,
-  creditCostUnverified: true,
+  creditCost: () => 5,
   output: OutputSchema,
   normalize: (data) => [
     {
@@ -41,8 +39,8 @@ export const sdSwiggyInstamartSearchSpec: ApiSpec<
       data,
     },
   ],
-  timeoutMs: 30_000,
-  maxRetries: 3,
+  timeoutMs: 12_000,
+  maxRetries: 1,
   responseType: "json",
   inScope: true,
 };

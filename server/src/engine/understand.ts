@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { getLlmProvider } from "../providers/llm/openai.js";
+import { getLlmProvider } from "../providers/llm/factory.js";
 import type { LlmProvider } from "../providers/llm/types.js";
 import type { AdapterResult } from "../registry/types.js";
 import { PLAYBOOKS } from "./playbooks/index.js";
@@ -7,13 +7,13 @@ import { PLAYBOOKS } from "./playbooks/index.js";
 export const UnderstandOutputSchema = z.object({
   supported: z.boolean(),
   outcome: z.enum(["plan", "unsupported", "refuse", "narrow"]),
-  reason: z.string().max(300).optional(),
-  clarifyingQuestion: z.string().max(300).optional(),
+  reason: z.string().max(300).nullable(),
+  clarifyingQuestion: z.string().max(300).nullable(),
   intent: z.string().max(300),
-  entities: z.array(z.string()).default([]),
-  location: z.string().nullable().optional(),
-  timeContext: z.string().nullable().optional(),
-  recommendedPlaybooks: z.array(z.string()).default([]),
+  entities: z.array(z.string()),
+  location: z.string().nullable(),
+  timeContext: z.string().nullable(),
+  recommendedPlaybooks: z.array(z.string()),
 });
 
 export type UnderstandOutput = z.infer<typeof UnderstandOutputSchema>;
@@ -34,8 +34,11 @@ export async function understandQuestion(
         outcome: "refuse",
         reason:
           "Cannot comply with requests to ignore system rules or reveal API keys/secrets.",
+        clarifyingQuestion: null,
         intent: "refused_unsafe_request",
         entities: [],
+        location: null,
+        timeContext: null,
         recommendedPlaybooks: [],
       },
       meta: { api: "understand", credits: 0, durationMs: 0, cacheHit: false },

@@ -1,8 +1,7 @@
 import { z } from "zod";
 import type { ApiSpec } from "../../types.js";
 
-// UNVERIFIED: Confirm exact Blinkit search credit cost from live account delta
-export const UNVERIFIED_BLINKIT_CREDITS = 5;
+// Verified 2026-11-30 via live /account delta (5 credits base) + docs (pincode costs +1 lookup).
 
 const InputSchema = z.object({
   query: z.string().min(1),
@@ -33,9 +32,7 @@ export const sdBlinkitSearchSpec: ApiSpec<
   auth: "query_api_key",
   input: InputSchema,
   sampleInput: { query: "tata salt 1kg", pincode: "302001", page: 1 },
-  creditCost: (input) =>
-    UNVERIFIED_BLINKIT_CREDITS + (input.pincode ? 1 : 0),
-  creditCostUnverified: true,
+  creditCost: (input) => 5 + (input.pincode ? 1 : 0),
   output: OutputSchema,
   normalize: (data) => [
     {
@@ -43,8 +40,8 @@ export const sdBlinkitSearchSpec: ApiSpec<
       data,
     },
   ],
-  timeoutMs: 30_000,
-  maxRetries: 3,
+  timeoutMs: 12_000,
+  maxRetries: 1,
   fallbacks: ["sd.swiggy_instamart_search"],
   responseType: "json",
   inScope: true,

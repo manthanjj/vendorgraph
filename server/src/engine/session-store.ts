@@ -124,6 +124,61 @@ export interface ResearchStore {
     version?: number,
   ): Promise<ReportRecord>;
   getClaimEvidence(claimId: string): Promise<ClaimEvidenceDetail | null>;
+  saveTask(input: {
+    sessionId: string;
+    capability: string;
+    registryId: string;
+    input: unknown;
+    dependsOn: string[];
+    priority: number;
+    status: TaskStatus;
+    round: number;
+    skipReason?: string;
+  }): Promise<TaskRecord>;
+  saveTasks(
+    inputs: Array<{
+      sessionId: string;
+      capability: string;
+      registryId: string;
+      input: unknown;
+      dependsOn: string[];
+      priority: number;
+      status: TaskStatus;
+      round: number;
+      skipReason?: string;
+    }>,
+  ): Promise<TaskRecord[]>;
+  updateTaskStatus(
+    taskId: string,
+    status: TaskStatus,
+    skipReason?: string,
+  ): Promise<void>;
+  saveSourceAndRecords(input: {
+    url: string;
+    title?: string;
+    publisher?: string;
+    publishedAt?: Date;
+    apiRequestId?: string;
+    records: Array<{ kind: string; data: unknown }>;
+  }): Promise<Array<{ recordId: string; sourceId: string; url: string; data: unknown }>>;
+  saveClaims(
+    sessionId: string,
+    claims: Array<{
+      sectionKey: string;
+      text: string;
+      state:
+        | "OBSERVED"
+        | "OFFICIAL"
+        | "CORROBORATED"
+        | "INFERRED"
+        | "ESTIMATED"
+        | "FORECAST"
+        | "UNVERIFIED"
+        | "CONFLICTING";
+      confidence: number;
+      evidences: Array<{ recordId?: string; sourceId?: string; quote?: string }>;
+    }>,
+  ): Promise<Array<{ id: string; sectionKey: string; text: string; state: string; confidence: number }>>;
 }
 
 export class MemoryResearchStore implements ResearchStore {
@@ -217,6 +272,129 @@ export class MemoryResearchStore implements ResearchStore {
 
   async getClaimEvidence(claimId: string): Promise<ClaimEvidenceDetail | null> {
     return this.claims.get(claimId) ?? null;
+  }
+
+  async saveTask(input: {
+    sessionId: string;
+    capability: string;
+    registryId: string;
+    input: unknown;
+    dependsOn: string[];
+    priority: number;
+    status: TaskStatus;
+    round: number;
+    skipReason?: string;
+  }): Promise<TaskRecord> {
+    const rec: TaskRecord = {
+      id: `rt_${crypto.randomUUID().slice(0, 12)}`,
+      sessionId: input.sessionId,
+      capability: input.capability,
+      registryId: input.registryId,
+      input: input.input,
+      dependsOn: input.dependsOn,
+      priority: input.priority,
+      status: input.status,
+      round: input.round,
+      skipReason: input.skipReason ?? null,
+      createdAt: new Date().toISOString(),
+    };
+    const arr = this.tasks.get(input.sessionId) ?? [];
+    arr.push(rec);
+    this.tasks.set(input.sessionId, arr);
+    return rec;
+  }
+
+  async saveTasks(
+    inputs: Array<{
+      sessionId: string;
+      capability: string;
+      registryId: string;
+      input: unknown;
+      dependsOn: string[];
+      priority: number;
+      status: TaskStatus;
+      round: number;
+      skipReason?: string;
+    }>,
+  ): Promise<TaskRecord[]> {
+    const out: TaskRecord[] = [];
+    for (const item of inputs) {
+      out.push(await this.saveTask(item));
+    }
+    return out;
+  }
+
+  async updateTaskStatus(
+    taskId: string,
+    status: TaskStatus,
+    skipReason?: string,
+  ): Promise<void> {
+    for (const list of this.tasks.values()) {
+      const t = list.find((item) => item.id === taskId);
+      if (t) {
+        t.status = status;
+        if (skipReason !== undefined) t.skipReason = skipReason;
+      }
+    }
+  }
+
+  async saveSourceAndRecords(input: {
+    url: string;
+    title?: string;
+    publisher?: string;
+    publishedAt?: Date;
+    apiRequestId?: string;
+    records: Array<{ kind: string; data: unknown }>;
+  }) {
+    const sourceId = `src_${crypto.randomUUID().slice(0, 10)}`;
+    return input.records.map((r) => ({
+      recordId: `rec_${crypto.randomUUID().slice(0, 10)}`,
+      sourceId,
+      url: input.url,
+      data: r.data,
+    }));
+  }
+
+  async saveClaims(
+    sessionId: string,
+    claims: Array<{
+      sectionKey: string;
+      text: string;
+      state:
+        | "OBSERVED"
+        | "OFFICIAL"
+        | "CORROBORATED"
+        | "INFERRED"
+        | "ESTIMATED"
+        | "FORECAST"
+        | "UNVERIFIED"
+        | "CONFLICTING";
+      confidence: number;
+      evidences: Array<{ recordId?: string; sourceId?: string; quote?: string }>;
+    }>,
+  ) {
+    return claims.map((c) => {
+      const id = `clm_${crypto.randomUUID().slice(0, 10)}`;
+      this.claims.set(id, {
+        claim: {
+          id,
+          sessionId,
+          sectionKey: c.sectionKey,
+          text: c.text,
+          state: c.state,
+          confidence: c.confidence,
+          createdAt: new Date().toISOString(),
+        },
+        evidences: [],
+      });
+      return {
+        id,
+        sectionKey: c.sectionKey,
+        text: c.text,
+        state: c.state,
+        confidence: c.confidence,
+      };
+    });
   }
 }
 
@@ -388,5 +566,192 @@ export class PrismaResearchStore implements ResearchStore {
           : null,
       })),
     };
+  }
+
+  async saveTask(input: {
+    sessionId: string;
+    capability: string;
+    registryId: string;
+    input: unknown;
+    dependsOn: string[];
+    priority: number;
+    status: TaskStatus;
+    round: number;
+    skipReason?: string;
+  }): Promise<TaskRecord> {
+    const prisma = getPrisma();
+    const row = await prisma.researchTask.create({
+      data: {
+        sessionId: input.sessionId,
+        capability: input.capability,
+        registryId: input.registryId,
+        input: input.input as object,
+        dependsOn: input.dependsOn,
+        priority: input.priority,
+        status: input.status,
+        round: input.round,
+        skipReason: input.skipReason ?? null,
+      },
+    });
+    return { ...row, createdAt: row.createdAt.toISOString() };
+  }
+
+  async saveTasks(
+    inputs: Array<{
+      sessionId: string;
+      capability: string;
+      registryId: string;
+      input: unknown;
+      dependsOn: string[];
+      priority: number;
+      status: TaskStatus;
+      round: number;
+      skipReason?: string;
+    }>,
+  ): Promise<TaskRecord[]> {
+    if (inputs.length === 0) return [];
+    const prisma = getPrisma();
+    const rows = await prisma.researchTask.createManyAndReturn({
+      data: inputs.map((input) => ({
+        sessionId: input.sessionId,
+        capability: input.capability,
+        registryId: input.registryId,
+        input: input.input as object,
+        dependsOn: input.dependsOn,
+        priority: input.priority,
+        status: input.status,
+        round: input.round,
+        skipReason: input.skipReason ?? null,
+      })),
+    });
+    return rows.map((row) => ({ ...row, createdAt: row.createdAt.toISOString() }));
+  }
+
+  async updateTaskStatus(
+    taskId: string,
+    status: TaskStatus,
+    skipReason?: string,
+  ): Promise<void> {
+    const prisma = getPrisma();
+    await prisma.researchTask.update({
+      where: { id: taskId },
+      data: {
+        status,
+        ...(skipReason !== undefined ? { skipReason } : {}),
+      },
+    });
+  }
+
+  async saveSourceAndRecords(input: {
+    url: string;
+    title?: string;
+    publisher?: string;
+    publishedAt?: Date;
+    apiRequestId?: string;
+    records: Array<{ kind: string; data: unknown }>;
+  }) {
+    const prisma = getPrisma();
+    const contentHash = crypto
+      .createHash("sha256")
+      .update(`${input.url}:${JSON.stringify(input.records)}`)
+      .digest("hex");
+
+    const source = await prisma.source.upsert({
+      where: {
+        contentHash_url: {
+          contentHash,
+          url: input.url,
+        },
+      },
+      create: {
+        url: input.url,
+        title: input.title ?? null,
+        publisher: input.publisher ?? null,
+        publishedAt: input.publishedAt ?? null,
+        apiRequestId: input.apiRequestId ?? null,
+        contentHash,
+      },
+      update: {},
+    });
+
+    if (input.records.length === 0) {
+      return [];
+    }
+
+    const created = await prisma.record.createManyAndReturn({
+      data: input.records.map((r) => ({
+        sourceId: source.id,
+        kind: r.kind,
+        data: r.data as object,
+      })),
+    });
+
+    return created.map((rec) => ({
+      recordId: rec.id,
+      sourceId: source.id,
+      url: source.url,
+      data: rec.data,
+    }));
+  }
+
+  async saveClaims(
+    sessionId: string,
+    claims: Array<{
+      sectionKey: string;
+      text: string;
+      state:
+        | "OBSERVED"
+        | "OFFICIAL"
+        | "CORROBORATED"
+        | "INFERRED"
+        | "ESTIMATED"
+        | "FORECAST"
+        | "UNVERIFIED"
+        | "CONFLICTING";
+      confidence: number;
+      evidences: Array<{ recordId?: string; sourceId?: string; quote?: string }>;
+    }>,
+  ) {
+    if (claims.length === 0) return [];
+    const prisma = getPrisma();
+    const rows = await prisma.claim.createManyAndReturn({
+      data: claims.map((c) => ({
+        sessionId,
+        sectionKey: c.sectionKey,
+        text: c.text,
+        state: c.state,
+        confidence: c.confidence,
+      })),
+    });
+
+    const evidenceRows: Array<{
+      claimId: string;
+      recordId: string | null;
+      sourceId: string | null;
+      quote: string | null;
+    }> = [];
+    for (let i = 0; i < rows.length; i++) {
+      const claimRow = rows[i]!;
+      const evs = claims[i]?.evidences ?? [];
+      for (const ev of evs) {
+        evidenceRows.push({
+          claimId: claimRow.id,
+          recordId: ev.recordId ?? null,
+          sourceId: ev.sourceId ?? null,
+          quote: ev.quote ?? null,
+        });
+      }
+    }
+    if (evidenceRows.length > 0) {
+      await prisma.claimEvidence.createMany({ data: evidenceRows });
+    }
+
+    return rows.map((row) => ({
+      id: row.id,
+      sectionKey: row.sectionKey,
+      text: row.text,
+      state: row.state,
+      confidence: row.confidence,
+    }));
   }
 }

@@ -6,6 +6,7 @@ import { loadEnv } from "./config/env.js";
 import { getPrisma } from "./db/prisma.js";
 import { SessionRunner } from "./engine/session-runner.js";
 import { type Executor, getExecutor } from "./executor/executor.js";
+import type { ScrapingdogClient } from "./integrations/scrapingdog/client.js";
 import { errorHandler } from "./http/middleware/errors.js";
 import { createArtifactsRouter } from "./http/routes/artifacts.js";
 import { createIntegrationsRouter } from "./http/routes/integrations.js";
@@ -17,6 +18,7 @@ export interface AppDeps {
   runner?: SessionRunner;
   executor?: Executor;
   vgRunner?: InvestigationRunner;
+  scrapingdogClient?: ScrapingdogClient;
 }
 
 export function createApp(deps: AppDeps = {}): Express {
@@ -43,7 +45,10 @@ export function createApp(deps: AppDeps = {}): Express {
     }
   });
 
-  app.use("/api/integrations", createIntegrationsRouter(executor));
+  app.use(
+    "/api/integrations",
+    createIntegrationsRouter(executor, deps.scrapingdogClient),
+  );
   app.use("/api/research", createResearchRouter(runner));
   app.use("/api/vendorgraph", createVendorGraphRouter(vgRunner));
   app.use("/api/artifacts", createArtifactsRouter(vgRunner.store));

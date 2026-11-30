@@ -1,0 +1,2195 @@
+{
+  "generatedAt": "2026-11-30T18:22:38.349Z",
+  "sources": [
+    "https://www.scrapingdog.com/apis/",
+    "https://www.scrapingdog.com/status/apis/",
+    "https://www.scrapingdog.com/documentation/"
+  ],
+  "totalCount": 164,
+  "inScopeCount": 133,
+  "outOfScopeCount": 31,
+  "endpoints": [
+    {
+      "slug": "account-api",
+      "name": "Account API",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/account-api/"
+    },
+    {
+      "slug": "ads-result",
+      "name": "Ads Result",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/ads-result/"
+    },
+    {
+      "slug": "ai-overviews-result",
+      "name": "AI Overviews Result",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/ai-overviews-result/"
+    },
+    {
+      "slug": "airbnb-place-api",
+      "name": "Airbnb Place API",
+      "category": "travel",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/airbnb-place-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/airbnb-place-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/airbnb-place-api/"
+    },
+    {
+      "slug": "airbnb-search-api",
+      "name": "Airbnb Search API",
+      "category": "travel",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/airbnb-search-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/airbnb-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/airbnb-search-api/"
+    },
+    {
+      "slug": "amazon-autocomplete-scraper",
+      "name": "Amazon Autocomplete Scraper",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/amazon-autocomplete-scraper/"
+    },
+    {
+      "slug": "amazon-bestsellers-api",
+      "name": "Amazon Bestsellers API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/amazon-bestsellers-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/amazon-bestsellers-api/"
+    },
+    {
+      "slug": "amazon-offers-api",
+      "name": "Amazon Offers API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/amazon-offers-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/amazon-offers-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/amazon-offers-api/"
+    },
+    {
+      "slug": "amazon-product-api",
+      "name": "Amazon Product API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/amazon-product-api/"
+    },
+    {
+      "slug": "amazon-product-scraper",
+      "name": "Amazon Product Scraper",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/amazon-product-scraper/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/amazon-product-scraper/"
+    },
+    {
+      "slug": "amazon-reviews-api",
+      "name": "Amazon Reviews API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/amazon-reviews-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/amazon-reviews-api/"
+    },
+    {
+      "slug": "amazon-scraper-api",
+      "name": "Amazon Scraper API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/amazon-scraper-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/amazon-scraper-api/"
+    },
+    {
+      "slug": "amazon-search-api",
+      "name": "Amazon Search API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/amazon-search-api/"
+    },
+    {
+      "slug": "amazon-search-scraper",
+      "name": "Amazon Search Scraper",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/amazon-search-scraper/"
+    },
+    {
+      "slug": "apple-app-store-api",
+      "name": "Apple App Store API",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/apple-app-store-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/apple-app-store-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/apple-app-store-api/"
+    },
+    {
+      "slug": "apple-product-api",
+      "name": "Apple Product API",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/apple-product-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/apple-product-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/apple-product-api/"
+    },
+    {
+      "slug": "apple-reviews-api",
+      "name": "Apple Reviews API",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/apple-reviews-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/apple-reviews-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/apple-reviews-api/"
+    },
+    {
+      "slug": "baidu-search-api",
+      "name": "Baidu Search API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/baidu-search-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/baidu-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/baidu-search-api/"
+    },
+    {
+      "slug": "bing-images-api",
+      "name": "Bing Images API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/bing-images-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/bing-images-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/bing-images-api/"
+    },
+    {
+      "slug": "bing-lens-api",
+      "name": "Bing Lens API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/bing-lens-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/bing-lens-api/"
+    },
+    {
+      "slug": "bing-search-api",
+      "name": "Bing Search API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/bing-search-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/bing-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/bing-search-api/"
+    },
+    {
+      "slug": "bing-shopping-api",
+      "name": "Bing Shopping API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/bing-shopping-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/bing-shopping-api/"
+    },
+    {
+      "slug": "blinkit-listing-api",
+      "name": "Blinkit Listing API",
+      "category": "quick_commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/blinkit-listing-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/blinkit-listing-api/"
+    },
+    {
+      "slug": "blinkit-product-api",
+      "name": "Blinkit Product API",
+      "category": "quick_commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/blinkit-product-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/blinkit-product-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/blinkit-product-api/"
+    },
+    {
+      "slug": "blinkit-search-api",
+      "name": "Blinkit Search API",
+      "category": "quick_commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/blinkit-search-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/blinkit-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/blinkit-search-api/"
+    },
+    {
+      "slug": "booking-place-api",
+      "name": "Booking Place API",
+      "category": "travel",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/booking-place-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/booking-place-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/booking-place-api/"
+    },
+    {
+      "slug": "booking-search-api",
+      "name": "Booking Search API",
+      "category": "travel",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/booking-search-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/booking-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/booking-search-api/"
+    },
+    {
+      "slug": "brave-search-api",
+      "name": "Brave Search API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/brave-search-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/brave-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/brave-search-api/"
+    },
+    {
+      "slug": "bypass-captcha",
+      "name": "Bypass Captcha",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/bypass-captcha/"
+    },
+    {
+      "slug": "chatgpt-scraper-api",
+      "name": "Chatgpt Scraper API",
+      "category": "ai",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/chatgpt-scraper-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/chatgpt-scraper-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/chatgpt-scraper-api/"
+    },
+    {
+      "slug": "company-profile-scraper",
+      "name": "Company Profile Scraper",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/company-profile-scraper/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/company-profile-scraper/"
+    },
+    {
+      "slug": "custom-headers",
+      "name": "Custom Headers",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/custom-headers/"
+    },
+    {
+      "slug": "data-extraction-api",
+      "name": "Data Extraction API",
+      "category": "web",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/data-extraction-api/"
+    },
+    {
+      "slug": "discussions-and-forums",
+      "name": "Discussions And Forums",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/discussions-and-forums/"
+    },
+    {
+      "slug": "duckduckgo-search-api",
+      "name": "Duckduckgo Search API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/duckduckgo-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/duckduckgo-search-api/"
+    },
+    {
+      "slug": "ebay-product-api",
+      "name": "Ebay Product API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/ebay-product-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/ebay-product-api/"
+    },
+    {
+      "slug": "ebay-search-api",
+      "name": "Ebay Search API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/ebay-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/ebay-search-api/"
+    },
+    {
+      "slug": "ebay-search-scraper-api",
+      "name": "Ebay Search Scraper API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/ebay-search-scraper-api/"
+    },
+    {
+      "slug": "etsy-product-api",
+      "name": "Etsy Product API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/etsy-product-api/"
+    },
+    {
+      "slug": "flipkart-product-api",
+      "name": "Flipkart Product API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/flipkart-product-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/flipkart-product-api/"
+    },
+    {
+      "slug": "flipkart-search-api",
+      "name": "Flipkart Search API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/flipkart-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/flipkart-search-api/"
+    },
+    {
+      "slug": "geotargeting",
+      "name": "Geotargeting",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/geotargeting/"
+    },
+    {
+      "slug": "google-ads-transparency-api",
+      "name": "Google Ads Transparency API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-ads-transparency-api/"
+    },
+    {
+      "slug": "google-ai-mode-api",
+      "name": "Google AI Mode API",
+      "category": "ai",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-ai-mode-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-ai-mode-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-ai-mode-api/"
+    },
+    {
+      "slug": "google-ai-overview-api",
+      "name": "Google AI Overview API",
+      "category": "ai",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-ai-overview-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-ai-overview-api/"
+    },
+    {
+      "slug": "google-autocomplete-api",
+      "name": "Google Autocomplete API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-autocomplete-api/"
+    },
+    {
+      "slug": "google-finance-api",
+      "name": "Google Finance API",
+      "category": "finance",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-finance-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-finance-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-finance-api/"
+    },
+    {
+      "slug": "google-flights-api",
+      "name": "Google Flights API",
+      "category": "travel",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-flights-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-flights-api/"
+    },
+    {
+      "slug": "google-hotels-api",
+      "name": "Google Hotels API",
+      "category": "travel",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-hotels-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-hotels-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-hotels-api/"
+    },
+    {
+      "slug": "google-image-search-api",
+      "name": "Google Image Search API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-image-search-api/"
+    },
+    {
+      "slug": "google-images-api",
+      "name": "Google Images API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-images-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-images-api/"
+    },
+    {
+      "slug": "google-images-light-api",
+      "name": "Google Images Light API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-images-light-api/"
+    },
+    {
+      "slug": "google-immersive-product-api",
+      "name": "Google Immersive Product API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-immersive-product-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-immersive-product-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-immersive-product-api/"
+    },
+    {
+      "slug": "google-jobs-api",
+      "name": "Google Jobs API",
+      "category": "jobs",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-jobs-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-jobs-api/"
+    },
+    {
+      "slug": "google-lens-api",
+      "name": "Google Lens API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-lens-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-lens-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-lens-api/"
+    },
+    {
+      "slug": "google-light-search-api",
+      "name": "Google Light Search API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-light-search-api/"
+    },
+    {
+      "slug": "google-local-api",
+      "name": "Google Local API",
+      "category": "local",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-local-api/"
+    },
+    {
+      "slug": "google-maps-api",
+      "name": "Google Maps API",
+      "category": "local",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-maps-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-maps-api/"
+    },
+    {
+      "slug": "google-maps-photos-api",
+      "name": "Google Maps Photos API",
+      "category": "local",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-maps-photos-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-maps-photos-api/"
+    },
+    {
+      "slug": "google-maps-places-api",
+      "name": "Google Maps Places API",
+      "category": "local",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-maps-places-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-maps-places-api/"
+    },
+    {
+      "slug": "google-maps-posts-api",
+      "name": "Google Maps Posts API",
+      "category": "local",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-maps-posts-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-maps-posts-api/"
+    },
+    {
+      "slug": "google-maps-reviews-api",
+      "name": "Google Maps Reviews API",
+      "category": "local",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-maps-reviews-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-maps-reviews-api/"
+    },
+    {
+      "slug": "google-maps-search-api",
+      "name": "Google Maps Search API",
+      "category": "local",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-maps-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-maps-search-api/"
+    },
+    {
+      "slug": "google-news-api",
+      "name": "Google News API",
+      "category": "news",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-news-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-news-api/"
+    },
+    {
+      "slug": "google-news-light-api",
+      "name": "Google News Light API",
+      "category": "news",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-news-light-api/"
+    },
+    {
+      "slug": "google-news-scraper-api",
+      "name": "Google News Scraper API",
+      "category": "news",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-news-scraper-api/"
+    },
+    {
+      "slug": "google-news-search-api",
+      "name": "Google News Search API",
+      "category": "news",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-news-search-api/"
+    },
+    {
+      "slug": "google-news-v2-api",
+      "name": "Google News V2 API",
+      "category": "news",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-news-v2-api/"
+    },
+    {
+      "slug": "google-patent-details-api",
+      "name": "Google Patent Details API",
+      "category": "academic",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-patent-details-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-patent-details-api/"
+    },
+    {
+      "slug": "google-patents-api",
+      "name": "Google Patents API",
+      "category": "academic",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-patents-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-patents-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-patents-api/"
+    },
+    {
+      "slug": "google-play-store-api",
+      "name": "Google Play Store API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-play-store-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-play-store-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-play-store-api/"
+    },
+    {
+      "slug": "google-scholar-api",
+      "name": "Google Scholar API",
+      "category": "academic",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-scholar-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-scholar-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-scholar-api/"
+    },
+    {
+      "slug": "google-scholar-author-api",
+      "name": "Google Scholar Author API",
+      "category": "academic",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-scholar-author-api/"
+    },
+    {
+      "slug": "google-scholar-author-citation-api",
+      "name": "Google Scholar Author Citation API",
+      "category": "academic",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-scholar-author-citation-api/"
+    },
+    {
+      "slug": "google-scholar-cite-api",
+      "name": "Google Scholar Cite API",
+      "category": "academic",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-scholar-cite-api/"
+    },
+    {
+      "slug": "google-scholar-profiles-api",
+      "name": "Google Scholar Profiles API",
+      "category": "academic",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-scholar-profiles-api/"
+    },
+    {
+      "slug": "google-search-api",
+      "name": "Google Search API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-search-api/"
+    },
+    {
+      "slug": "google-search-api-documentation",
+      "name": "Google Search API Documentation",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-search-api-documentation/"
+    },
+    {
+      "slug": "google-search-light-api",
+      "name": "Google Search Light API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-search-light-api/"
+    },
+    {
+      "slug": "google-serp-api",
+      "name": "Google SERP API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-serp-api/"
+    },
+    {
+      "slug": "google-shopping-api",
+      "name": "Google Shopping API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-shopping-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-shopping-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-shopping-api/"
+    },
+    {
+      "slug": "google-shorts-api",
+      "name": "Google Shorts API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-shorts-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-shorts-api/"
+    },
+    {
+      "slug": "google-trends-api",
+      "name": "Google Trends API",
+      "category": "trends",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-trends-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-trends-api/"
+    },
+    {
+      "slug": "google-trends-autocomplete-api",
+      "name": "Google Trends Autocomplete API",
+      "category": "trends",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-trends-autocomplete-api/"
+    },
+    {
+      "slug": "google-trends-trending-now-api",
+      "name": "Google Trends Trending Now API",
+      "category": "trends",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-trends-trending-now-api/"
+    },
+    {
+      "slug": "google-videos-api",
+      "name": "Google Videos API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/google-videos-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/google-videos-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/google-videos-api/"
+    },
+    {
+      "slug": "immersive-products-result",
+      "name": "Immersive Products Result",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/immersive-products-result/"
+    },
+    {
+      "slug": "indeed-scraper-api",
+      "name": "Indeed Scraper API",
+      "category": "jobs",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/indeed-scraper-api/"
+    },
+    {
+      "slug": "inline-images",
+      "name": "Inline Images",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/inline-images/"
+    },
+    {
+      "slug": "inline-shopping-results",
+      "name": "Inline Shopping Results",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/inline-shopping-results/"
+    },
+    {
+      "slug": "inline-videos",
+      "name": "Inline Videos",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/inline-videos/"
+    },
+    {
+      "slug": "javascript-rendering",
+      "name": "Javascript Rendering",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/javascript-rendering/"
+    },
+    {
+      "slug": "job-search-api",
+      "name": "Job Search API",
+      "category": "jobs",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/job-search-api/"
+    },
+    {
+      "slug": "jobs-search-api",
+      "name": "Jobs Search API",
+      "category": "jobs",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/jobs-search-api/"
+    },
+    {
+      "slug": "knowledge-graph",
+      "name": "Knowledge Graph",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/knowledge-graph/"
+    },
+    {
+      "slug": "llm-scraper-apis",
+      "name": "Llm Scraper Apis",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/llm-scraper-apis/"
+    },
+    {
+      "slug": "local-ads",
+      "name": "Local Ads",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/local-ads/"
+    },
+    {
+      "slug": "local-results",
+      "name": "Local Results",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/local-results/"
+    },
+    {
+      "slug": "myntra-product-api",
+      "name": "Myntra Product API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/myntra-product-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/myntra-product-api/"
+    },
+    {
+      "slug": "myntra-search-api",
+      "name": "Myntra Search API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/myntra-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/myntra-search-api/"
+    },
+    {
+      "slug": "organic-result",
+      "name": "Organic Result",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/organic-result/"
+    },
+    {
+      "slug": "pagination",
+      "name": "Pagination",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/pagination/"
+    },
+    {
+      "slug": "person-profile-scraper",
+      "name": "Person Profile Scraper",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/person-profile-scraper/"
+    },
+    {
+      "slug": "post-request",
+      "name": "Post Request",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/post-request/"
+    },
+    {
+      "slug": "post-scraper",
+      "name": "Post Scraper",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/post-scraper/"
+    },
+    {
+      "slug": "premium-residential-proxies",
+      "name": "Premium Residential Proxies",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/premium-residential-proxies/"
+    },
+    {
+      "slug": "profile-api",
+      "name": "Profile API",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/profile-api/"
+    },
+    {
+      "slug": "profile-scraper-api",
+      "name": "Profile Scraper API",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/profile-scraper-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/profile-scraper-api/"
+    },
+    {
+      "slug": "related-questions",
+      "name": "Related Questions",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/related-questions/"
+    },
+    {
+      "slug": "related-searches",
+      "name": "Related Searches",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/related-searches/"
+    },
+    {
+      "slug": "request-customization",
+      "name": "Request Customization",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/request-customization/"
+    },
+    {
+      "slug": "rotating-proxies",
+      "name": "Rotating Proxies",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/rotating-proxies/"
+    },
+    {
+      "slug": "scrape-job-overview",
+      "name": "Scrape Job Overview",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/scrape-job-overview/"
+    },
+    {
+      "slug": "scrape-jobs-search-results",
+      "name": "Scrape Jobs Search Results",
+      "category": "jobs",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/scrape-jobs-search-results/"
+    },
+    {
+      "slug": "screenshot-api",
+      "name": "Screenshot API",
+      "category": "web",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/screenshot-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/screenshot-api/"
+    },
+    {
+      "slug": "search-information",
+      "name": "Search Information",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/search-information/"
+    },
+    {
+      "slug": "semantic-scholar-author-api",
+      "name": "Semantic Scholar Author API",
+      "category": "academic",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/semantic-scholar-author-api/"
+    },
+    {
+      "slug": "semantic-scholar-paper-api",
+      "name": "Semantic Scholar Paper API",
+      "category": "academic",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/semantic-scholar-paper-api/"
+    },
+    {
+      "slug": "semantic-scholar-search-api",
+      "name": "Semantic Scholar Search API",
+      "category": "academic",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/semantic-scholar-search-api/"
+    },
+    {
+      "slug": "sessions",
+      "name": "Sessions",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/sessions/"
+    },
+    {
+      "slug": "short-videos-result",
+      "name": "Short Videos Result",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/short-videos-result/"
+    },
+    {
+      "slug": "swiggy-instamart-api",
+      "name": "Swiggy Instamart API",
+      "category": "quick_commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/swiggy-instamart-api/"
+    },
+    {
+      "slug": "swiggy-instamart-listing-api",
+      "name": "Swiggy Instamart Listing API",
+      "category": "quick_commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/swiggy-instamart-listing-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/swiggy-instamart-listing-api/"
+    },
+    {
+      "slug": "swiggy-instamart-product-api",
+      "name": "Swiggy Instamart Product API",
+      "category": "quick_commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/swiggy-instamart-product-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/swiggy-instamart-product-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/swiggy-instamart-product-api/"
+    },
+    {
+      "slug": "swiggy-instamart-search-api",
+      "name": "Swiggy Instamart Search API",
+      "category": "quick_commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/swiggy-instamart-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/swiggy-instamart-search-api/"
+    },
+    {
+      "slug": "tiktok-ads-api",
+      "name": "Tiktok Ads API",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/tiktok-ads-api/"
+    },
+    {
+      "slug": "tiktok-ads-scraper-api",
+      "name": "Tiktok Ads Scraper API",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/tiktok-ads-scraper-api/"
+    },
+    {
+      "slug": "tiktok-post-api",
+      "name": "Tiktok Post API",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/tiktok-post-api/"
+    },
+    {
+      "slug": "tiktok-post-scraper-api",
+      "name": "Tiktok Post Scraper API",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/tiktok-post-scraper-api/"
+    },
+    {
+      "slug": "tiktok-profile-api",
+      "name": "Tiktok Profile API",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/tiktok-profile-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/tiktok-profile-api/"
+    },
+    {
+      "slug": "top-stories",
+      "name": "Top Stories",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/top-stories/"
+    },
+    {
+      "slug": "tripadvisor-place-api",
+      "name": "Tripadvisor Place API",
+      "category": "travel",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/tripadvisor-place-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/tripadvisor-place-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/tripadvisor-place-api/"
+    },
+    {
+      "slug": "tripadvisor-search-api",
+      "name": "Tripadvisor Search API",
+      "category": "travel",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/tripadvisor-search-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/tripadvisor-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/tripadvisor-search-api/"
+    },
+    {
+      "slug": "twitter-scraper-api",
+      "name": "Twitter Scraper API",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/twitter-scraper-api/"
+    },
+    {
+      "slug": "universal-search-api",
+      "name": "Universal Search API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/universal-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/universal-search-api/"
+    },
+    {
+      "slug": "walmart-autocomplete-api",
+      "name": "Walmart Autocomplete API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/walmart-autocomplete-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/walmart-autocomplete-api/"
+    },
+    {
+      "slug": "walmart-product-api",
+      "name": "Walmart Product API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/walmart-product-api/"
+    },
+    {
+      "slug": "walmart-product-scraper",
+      "name": "Walmart Product Scraper",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/walmart-product-scraper/"
+    },
+    {
+      "slug": "walmart-reviews-api",
+      "name": "Walmart Reviews API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/walmart-reviews-api/"
+    },
+    {
+      "slug": "walmart-reviews-scraper",
+      "name": "Walmart Reviews Scraper",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/walmart-reviews-scraper/"
+    },
+    {
+      "slug": "walmart-scraper-api",
+      "name": "Walmart Scraper API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/walmart-scraper-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/walmart-scraper-api/"
+    },
+    {
+      "slug": "walmart-search-api",
+      "name": "Walmart Search API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/walmart-search-api/"
+    },
+    {
+      "slug": "walmart-search-scraper",
+      "name": "Walmart Search Scraper",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/walmart-search-scraper/"
+    },
+    {
+      "slug": "wayfair-product-api",
+      "name": "Wayfair Product API",
+      "category": "commerce",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/wayfair-product-api/"
+    },
+    {
+      "slug": "web-scraping-api",
+      "name": "Web Scraping API",
+      "category": "web",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/web-scraping-api/"
+    },
+    {
+      "slug": "webhook-integration",
+      "name": "Webhook Integration",
+      "category": "other",
+      "maturity": "DISCOVERED",
+      "inScope": false,
+      "reason": "Documentation feature/section guide rather than a standalone API endpoint",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/webhook-integration/"
+    },
+    {
+      "slug": "x-post-api",
+      "name": "X Post API",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/x-post-api/"
+    },
+    {
+      "slug": "x-post-scraper-api",
+      "name": "X Post Scraper API",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/x-post-scraper-api/"
+    },
+    {
+      "slug": "x-post-urls-api",
+      "name": "X Post Urls API",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/x-post-urls-api/"
+    },
+    {
+      "slug": "x-profile-api",
+      "name": "X Profile API",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/x-profile-api/"
+    },
+    {
+      "slug": "x-profile-scraper-api",
+      "name": "X Profile Scraper API",
+      "category": "social",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/x-profile-scraper-api/"
+    },
+    {
+      "slug": "yahoo-images-api",
+      "name": "Yahoo Images API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/yahoo-images-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/yahoo-images-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/yahoo-images-api/"
+    },
+    {
+      "slug": "yahoo-search-api",
+      "name": "Yahoo Search API",
+      "category": "search",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/yahoo-search-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/yahoo-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/yahoo-search-api/"
+    },
+    {
+      "slug": "yelp-place-scraper-api",
+      "name": "Yelp Place Scraper API",
+      "category": "local",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/yelp-place-scraper-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/yelp-place-scraper-api/"
+    },
+    {
+      "slug": "yelp-scraper-api",
+      "name": "Yelp Scraper API",
+      "category": "local",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/yelp-scraper-api/"
+    },
+    {
+      "slug": "youtube-channel-api",
+      "name": "Youtube Channel API",
+      "category": "video",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/youtube-channel-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/youtube-channel-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/youtube-channel-api/"
+    },
+    {
+      "slug": "youtube-comment-api",
+      "name": "Youtube Comment API",
+      "category": "video",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/youtube-comment-api/"
+    },
+    {
+      "slug": "youtube-comments-api",
+      "name": "Youtube Comments API",
+      "category": "video",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/youtube-comments-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/youtube-comments-api/"
+    },
+    {
+      "slug": "youtube-scraper-api",
+      "name": "Youtube Scraper API",
+      "category": "video",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/youtube-scraper-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/youtube-scraper-api/"
+    },
+    {
+      "slug": "youtube-search-api",
+      "name": "Youtube Search API",
+      "category": "video",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/youtube-search-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/youtube-search-api/"
+    },
+    {
+      "slug": "youtube-transcripts-api",
+      "name": "Youtube Transcripts API",
+      "category": "video",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "catalogue",
+        "status",
+        "docs"
+      ],
+      "catalogueUrl": "https://www.scrapingdog.com/youtube-transcripts-api/",
+      "statusUrl": "https://www.scrapingdog.com/status/apis/youtube-transcripts-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/youtube-transcripts-api/"
+    },
+    {
+      "slug": "youtube-video-api",
+      "name": "Youtube Video API",
+      "category": "video",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status",
+        "docs"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/youtube-video-api/",
+      "docsUrl": "https://www.scrapingdog.com/documentation/youtube-video-api/"
+    },
+    {
+      "slug": "zillow-api",
+      "name": "Zillow API",
+      "category": "local",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "status"
+      ],
+      "statusUrl": "https://www.scrapingdog.com/status/apis/zillow-api/"
+    },
+    {
+      "slug": "zillow-scraper-api",
+      "name": "Zillow Scraper API",
+      "category": "local",
+      "maturity": "DISCOVERED",
+      "inScope": true,
+      "reason": "Scrapingdog API endpoint discovered from catalogue/status/docs index",
+      "sources": [
+        "docs"
+      ],
+      "docsUrl": "https://www.scrapingdog.com/documentation/zillow-scraper-api/"
+    }
+  ]
+}

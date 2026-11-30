@@ -37,9 +37,9 @@ export const sdGoogleSearchSpec: ApiSpec<
         rank: r.rank,
       },
     })),
-  timeoutMs: 30_000,
-  maxRetries: 3,
-  fallbacks: ["sd.google_search_light"],
+  timeoutMs: 25_000,
+  maxRetries: 1,
+  fallbacks: ["sd.bing_search", "sd.google_search_light"],
   responseType: "json",
   inScope: true,
 };

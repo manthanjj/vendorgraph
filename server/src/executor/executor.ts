@@ -15,8 +15,11 @@ import type { SessionBudget } from "./budget.js";
 import { CircuitBreakerRegistry } from "./circuit-breaker.js";
 import {
   type ApiRequestStore,
+  type CacheStore,
   type IntegrationStateStore,
   PrismaApiRequestStore,
+  MemoryCacheStore,
+  PrismaCacheStore,
   PrismaIntegrationStateStore,
 } from "./stores.js";
 
@@ -158,6 +161,7 @@ export interface ExecutorDeps {
   http?: AxiosInstance;
   store?: ApiRequestStore;
   stateStore?: IntegrationStateStore;
+  cacheStore?: CacheStore;
   breaker?: CircuitBreakerRegistry;
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
@@ -170,6 +174,7 @@ export class Executor {
   private readonly http: AxiosInstance;
   private readonly store: ApiRequestStore;
   private readonly stateStore: IntegrationStateStore;
+  private readonly cacheStore: CacheStore;
   private readonly breaker: CircuitBreakerRegistry;
   private readonly sleep: (ms: number) => Promise<void>;
   private readonly now: () => number;
@@ -184,7 +189,17 @@ export class Executor {
     const env = loadEnv();
     this.http = deps.http ?? axios.create();
     this.store = deps.store ?? new PrismaApiRequestStore();
-    this.stateStore = deps.stateStore ?? new PrismaIntegrationStateStore();
+    // Under the test runner, never touch the real database for cache/state:
+    // persisted cache entries from earlier runs would make tests flaky.
+    const inTests = Boolean(process.env.VITEST);
+    this.stateStore =
+      deps.stateStore ??
+      (inTests
+        ? { recordOutcome: async () => {} }
+        : new PrismaIntegrationStateStore());
+    this.cacheStore =
+      deps.cacheStore ??
+      (inTests ? new MemoryCacheStore() : new PrismaCacheStore());
     this.breaker = deps.breaker ?? new CircuitBreakerRegistry(5, 60_000, deps.now);
     this.sleep = deps.sleep ?? defaultSleep;
     this.now = deps.now ?? Date.now;
@@ -287,10 +302,29 @@ export class Executor {
       };
     }
 
-    // 3. 24h cache lookup (before budget reservation — cache hits cost 0)
+    // 3. 24h cache lookup (in-memory first, then persistent Postgres ApiCache)
     if (!opts.ctx?.skipCache) {
-      const cached = this.cache.get(paramsHash);
-      if (cached && this.now() - cached.storedAt < CACHE_TTL_MS) {
+      let cached = this.cache.get(paramsHash);
+      if (cached && this.now() - cached.storedAt >= CACHE_TTL_MS) {
+        cached = undefined;
+      }
+      if (!cached) {
+        const persisted = await this.cacheStore.get(
+          paramsHash,
+          CACHE_TTL_MS,
+          this.now(),
+        );
+        if (persisted) {
+          cached = {
+            data: persisted.data,
+            httpStatus: persisted.httpStatus,
+            contentType: persisted.contentType,
+            storedAt: persisted.storedAt,
+          };
+          this.cache.set(paramsHash, cached);
+        }
+      }
+      if (cached) {
         const durationMs = Math.max(0, this.now() - startMs);
         const apiRequestId = await this.store.record({
           investigationId: opts.ctx?.investigationId,
@@ -493,11 +527,20 @@ export class Executor {
         typeof contentTypeHeader === "string" ? contentTypeHeader : undefined;
 
       if (!opts.ctx?.skipCache) {
+        const storedAt = this.now();
         this.cache.set(paramsHash, {
           data: response.data,
           httpStatus: response.status,
           contentType,
-          storedAt: this.now(),
+          storedAt,
+        });
+        await this.cacheStore.set({
+          paramsHash,
+          api: opts.api,
+          data: response.data,
+          contentType,
+          httpStatus: response.status,
+          storedAt,
         });
       }
 

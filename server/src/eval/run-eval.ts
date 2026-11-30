@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { planResearch, type ValidatedPlan } from "../engine/plan.js";
 import { understandQuestion, type UnderstandOutput } from "../engine/understand.js";
-import { getLlmProvider } from "../providers/llm/openai.js";
+import { getLlmProvider } from "../providers/llm/factory.js";
 
 export interface EvalQuestion {
   id: string;

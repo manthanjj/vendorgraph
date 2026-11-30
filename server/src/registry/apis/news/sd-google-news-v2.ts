@@ -52,8 +52,8 @@ export const sdGoogleNewsV2Spec: ApiSpec<
     }
     return records;
   },
-  timeoutMs: 30_000,
-  maxRetries: 3,
+  timeoutMs: 12_000,
+  maxRetries: 1,
   responseType: "json",
   inScope: true,
 };

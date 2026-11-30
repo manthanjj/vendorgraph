@@ -1,4 +1,6 @@
+import { neonConfig } from "@neondatabase/serverless";
 import { PrismaNeon } from "@prisma/adapter-neon";
+import ws from "ws";
 import { PrismaClient } from "../generated/prisma/client.js";
 import { loadEnv } from "../config/env.js";
 
@@ -18,6 +20,7 @@ export function getPrisma(): PrismaClient {
     );
   }
 
+  neonConfig.webSocketConstructor = ws;
   const adapter = new PrismaNeon({ connectionString: env.DATABASE_URL });
   const client = new PrismaClient({ adapter });
 

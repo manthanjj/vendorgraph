@@ -1,8 +1,8 @@
 import { z } from "zod";
 import type { ApiSpec } from "../../types.js";
 
-// UNVERIFIED: Confirm whether Light Search uses /google_light or /google with advance_search=false
-export const GOOGLE_LIGHT_ENDPOINT_UNVERIFIED = "/google";
+// Verified 2026-11-30 from https://www.scrapingdog.com/documentation/google-search-api/
+// Light Search uses /google with advance_search=false (5 credits).
 
 const InputSchema = z.object({
   query: z.string().min(1),
@@ -41,7 +41,7 @@ export const sdGoogleSearchLightSpec: ApiSpec<
   statusUrl: "https://www.scrapingdog.com/status/apis/google-search-light-api/",
   checkedAt: "2026-11-30",
   method: "GET",
-  endpoint: GOOGLE_LIGHT_ENDPOINT_UNVERIFIED,
+  endpoint: "/google",
   auth: "query_api_key",
   input: InputSchema,
   sampleInput: { query: "bisleri distributors jaipur", country: "in", domain: "google.co.in" },
@@ -58,9 +58,9 @@ export const sdGoogleSearchLightSpec: ApiSpec<
         rank: r.rank,
       },
     })),
-  timeoutMs: 30_000,
-  maxRetries: 3,
-  fallbacks: ["sd.google_search"],
+  timeoutMs: 12_000,
+  maxRetries: 1,
+  fallbacks: ["sd.bing_search", "sd.google_search"],
   responseType: "json",
   inScope: true,
 };

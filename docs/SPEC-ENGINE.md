@@ -155,7 +155,7 @@ ResearchSession(question, mode, budgetCredits, creditsUsed, status, playbookIds,
 
 ## 10. External providers (all behind registry specs)
 
-- OpenAI (default LLM) via LlmProvider; env LLM_MODEL_PLAN (default gpt-6.2-sol), LLM_MODEL_EXTRACT (gpt-6-luna), LLM_MODEL_REPORT (gpt-6.2-sol). Check the official models page before changing.
+- LLM provider: Gemini via OpenAI-compatible endpoint (base URL `https://generativelanguage.googleapis.com/v1beta/openai/`, authenticated with `GEMINI_API_KEY`, using `openai` npm package) via LlmProvider; env `LLM_PROVIDER` (default `gemini`), `LLM_BASE_URL`, `LLM_MODEL_PLAN` (default `gemini-3.6-flash`), `LLM_MODEL_EXTRACT` (default `gemini-3.5-flash-lite`), `LLM_MODEL_REPORT` (default `gemini-3.6-flash`).
 - EODHD: historical daily prices for `<SYMBOL>.NSE` (free tier is limited; disable gracefully when exhausted).
 - Frankfurter: currency rates, no key.
 - OpenAlex (free key required) and Semantic Scholar (1 req/s with key; attribution required) for academic.

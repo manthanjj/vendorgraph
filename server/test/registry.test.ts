@@ -13,24 +13,25 @@ import {
 } from "../src/registry/maturity.js";
 
 describe("Registry specs, maturity gates, and reliability snapshot", () => {
-  it("loads all 24 specs with unique IDs and valid sampleInputs", () => {
+  it("loads all 36 specs with unique IDs and valid sampleInputs", () => {
     const specs = listSpecs();
-    expect(specs).toHaveLength(24);
+    expect(specs).toHaveLength(36);
     const ids = new Set(specs.map((s) => s.id));
-    expect(ids.size).toBe(24);
+    expect(ids.size).toBe(36);
 
     for (const spec of ALL_SPECS) {
       const parsed = spec.input.safeParse(spec.sampleInput);
       expect(parsed.success, `sampleInput failed for ${spec.id}`).toBe(true);
       expect(spec.creditCost(spec.sampleInput)).toBeGreaterThanOrEqual(0);
       expect(spec.docsUrl).toMatch(/^https:\/\//);
-      expect(spec.checkedAt).toBe("2026-11-30");
+      expect(spec.checkedAt).toMatch(/^2026-(?:11-30|12-01)$/);
     }
   });
 
   it("exposes planner summaries via listForPlanner()", () => {
     const plannerList = listForPlanner();
-    expect(plannerList.length).toBe(24);
+    expect(plannerList.length).toBe(36);
+    expect(plannerList.some((p) => p.id === "sd.bing_search")).toBe(true);
     expect(plannerList.some((p) => p.id === "sd.blinkit_search")).toBe(true);
     expect(plannerList.some((p) => p.id === "sd.google_finance")).toBe(true);
   });

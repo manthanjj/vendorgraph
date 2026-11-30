@@ -28,7 +28,6 @@ export const sdLinkedInCompanySpec: ApiSpec<
   input: LinkedInCompanyInputSchema,
   sampleInput: { type: "company", id: "razorpay" },
   creditCost: () => COMPANY_PROFILE_CREDITS,
-  creditCostUnverified: true,
   output: CompanyProfileResponseSchema,
   normalize: (data) => [
     {

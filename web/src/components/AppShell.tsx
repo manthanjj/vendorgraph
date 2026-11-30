@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { NavLink, useLocation } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
+import type { IntegrationsResponse } from "@vendorgraph/shared";
 import {
   Building2,
+  GitFork,
   History,
   Menu,
   PanelLeftClose,
@@ -12,17 +11,37 @@ import {
   Settings,
   X,
 } from "lucide-react";
-import type { IntegrationsResponse } from "@vendorgraph/shared";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import { api } from "../lib/api";
+import { IconButton, StatusDot, ThemeToggle, Tooltip } from "./ui";
 
 const STORAGE_KEY = "vg_sidebar_collapsed";
 
-const NAV_ITEMS = [
-  { to: "/", label: "Ask", icon: Search, end: true },
-  { to: "/history", label: "Research history", icon: History, end: false },
-  { to: "/vendorgraph", label: "Company & Vendor", icon: Building2, end: false },
-  { to: "/integrations", label: "Integrations", icon: Plug, end: false },
-  { to: "/settings", label: "Settings", icon: Settings, end: false },
+const NAV_GROUPS = [
+  {
+    label: "Workspace",
+    items: [
+      { to: "/", label: "Ask", icon: Search, end: true },
+      { to: "/history", label: "Research history", icon: History, end: false },
+    ],
+  },
+  {
+    label: "Intelligence",
+    items: [
+      { to: "/vendorgraph", label: "Company & Vendor", icon: Building2, end: true },
+      { to: "/vendorgraph/graph", label: "Supply Chain Graph", icon: GitFork, end: false },
+    ],
+  },
+  {
+    label: "Developer",
+    items: [{ to: "/integrations", label: "Integrations", icon: Plug, end: false }],
+  },
+  {
+    label: "Preferences",
+    items: [{ to: "/settings", label: "Settings", icon: Settings, end: false }],
+  },
 ] as const;
 
 function readCollapsedPreference(): boolean {
@@ -130,63 +149,79 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const renderNavContent = (isRail: boolean, onNavigate?: () => void) => (
     <div className="flex flex-col h-full">
-      <div className="h-11 px-3 border-b border-zinc-800 flex items-center justify-between">
+      <div className="h-14 px-4 flex items-center justify-between">
         {!isRail ? (
-          <span className="text-xs font-mono font-semibold tracking-wider uppercase text-zinc-100 truncate">
+          <span className="text-[15px] leading-6 font-semibold text-text truncate">
             VendorGraph
           </span>
         ) : (
-          <span className="text-xs font-mono font-semibold text-indigo-400 mx-auto">
+          <span className="text-[15px] leading-6 font-semibold text-accent mx-auto">
             VG
           </span>
         )}
-        <button
-          type="button"
-          onClick={onNavigate ?? toggleCollapsed}
-          aria-expanded={!isRail}
-          aria-controls="app-sidebar"
-          aria-label={isRail ? "Expand sidebar" : "Collapse sidebar"}
-          title={isRail ? "Expand sidebar (Ctrl/Cmd+B)" : "Collapse sidebar (Ctrl/Cmd+B)"}
-          className="hidden lg:inline-flex p-1 rounded text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900"
-        >
-          {isRail ? (
-            <PanelLeftOpen className="w-4 h-4" />
-          ) : (
-            <PanelLeftClose className="w-4 h-4" />
-          )}
-        </button>
       </div>
 
-      <nav className="flex-1 p-2 space-y-1" aria-label="Primary">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          return (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              title={isRail ? item.label : undefined}
-              onClick={onNavigate}
-              className={({ isActive }) =>
-                `flex items-center gap-2.5 px-2.5 py-2 rounded text-xs font-medium transition-colors ${
-                  isActive
-                    ? "bg-zinc-900 text-indigo-400 border border-zinc-700"
-                    : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/60 border border-transparent"
-                } ${isRail ? "justify-center" : ""}`
-              }
-            >
-              <Icon className="w-4 h-4 shrink-0" />
-              {!isRail ? <span className="truncate">{item.label}</span> : null}
-            </NavLink>
-          );
-        })}
+      <nav className="flex-1 px-2 py-2 space-y-5 overflow-y-auto" aria-label="Primary">
+        {NAV_GROUPS.map((group) => (
+          <div key={group.label} className="space-y-1">
+            {!isRail ? (
+              <div className="px-3 text-[11px] leading-4 font-medium uppercase tracking-[0.06em] text-text-3">
+                {group.label}
+              </div>
+            ) : null}
+            {group.items.map((item) => {
+              const Icon = item.icon;
+              const link = (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  onClick={onNavigate}
+                  className={({ isActive }) =>
+                    `relative flex items-center gap-3 min-h-10 px-3 py-2 rounded-md text-[13px] leading-5 font-medium transition-colors duration-120 ${
+                      isActive
+                        ? "bg-surface-2 text-text"
+                        : "text-text-2 hover:text-text hover:bg-surface-2"
+                    } ${isRail ? "justify-center px-0 w-11 mx-auto" : ""}`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      {isActive ? (
+                        <span
+                          aria-hidden="true"
+                          className="absolute left-0 top-2 bottom-2 w-0.5 bg-accent rounded-full"
+                        />
+                      ) : null}
+                      <Icon
+                        className={`w-[18px] h-[18px] shrink-0 ${
+                          isActive ? "text-accent" : "text-current"
+                        }`}
+                        strokeWidth={1.75}
+                      />
+                      {!isRail ? <span className="truncate">{item.label}</span> : null}
+                    </>
+                  )}
+                </NavLink>
+              );
+
+              return isRail ? (
+                <Tooltip key={item.to} content={item.label}>
+                  {link}
+                </Tooltip>
+              ) : (
+                link
+              );
+            })}
+          </div>
+        ))}
       </nav>
 
-      <div className="p-3 border-t border-zinc-800 space-y-2 text-[11px] font-mono">
+      <div className="p-3 border-t border-border space-y-3">
         {!isRail ? (
-          <div className="flex items-center justify-between text-zinc-400">
+          <div className="flex items-center justify-between text-[12px] leading-4 text-text-3">
             <span>Credits</span>
-            <span className="text-zinc-200">
+            <span className="font-mono text-text-2 tabular-nums">
               {integrations?.scrapingdogUsage.available &&
               integrations.scrapingdogUsage.raw
                 ? String(
@@ -198,18 +233,19 @@ export function AppShell({ children }: { children: ReactNode }) {
             </span>
           </div>
         ) : null}
+
         <div
           className={`flex flex-wrap gap-1.5 ${isRail ? "justify-center" : ""}`}
           aria-label="Adapter status"
         >
           {(integrations?.adapters ?? []).map((adapter) => {
-            const dotColor = !adapter.enabled
-              ? "bg-zinc-600"
+            const tone = !adapter.enabled
+              ? "muted"
               : adapter.lastError
-                ? "bg-red-500"
+                ? "danger"
                 : adapter.configured
-                  ? "bg-emerald-500"
-                  : "bg-amber-500";
+                  ? "success"
+                  : "warning";
             return (
               <span
                 key={adapter.name}
@@ -220,34 +256,56 @@ export function AppShell({ children }: { children: ReactNode }) {
                       ? "configured"
                       : "unconfigured"
                 }`}
-                className={`w-2 h-2 rounded-full ${dotColor}`}
-              />
+                className="inline-flex"
+              >
+                <StatusDot tone={tone} />
+              </span>
             );
           })}
         </div>
+
+        <ThemeToggle compact={isRail} />
+
+        {!onNavigate ? (
+          <div className={`hidden md:flex ${isRail ? "justify-center" : "justify-end"}`}>
+            <IconButton
+              size="sm"
+              variant="ghost"
+              onClick={toggleCollapsed}
+              aria-expanded={!isRail}
+              aria-controls="app-sidebar"
+              aria-label={isRail ? "Expand sidebar" : "Collapse sidebar"}
+              tooltip={isRail ? "Expand sidebar (⌘B)" : "Collapse sidebar (⌘B)"}
+              icon={
+                isRail ? (
+                  <PanelLeftOpen className="w-4 h-4" strokeWidth={1.75} />
+                ) : (
+                  <PanelLeftClose className="w-4 h-4" strokeWidth={1.75} />
+                )
+              }
+            />
+          </div>
+        ) : null}
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-bg text-text flex flex-col md:flex-row">
       {/* Mobile top bar */}
-      <header className="lg:hidden h-11 px-3 border-b border-zinc-800 flex items-center justify-between bg-zinc-950">
-        <button
-          ref={menuBtnRef}
-          type="button"
+      <header className="md:hidden h-14 px-4 border-b border-border flex items-center justify-between bg-bg">
+        <IconButton
+          variant="ghost"
           onClick={() => setMobileOpen(true)}
           aria-label="Open navigation"
           aria-expanded={mobileOpen}
           aria-controls="mobile-sidebar"
-          className="p-1.5 rounded text-zinc-300 hover:bg-zinc-900"
-        >
-          <Menu className="w-4 h-4" />
-        </button>
-        <span className="text-xs font-mono font-semibold uppercase tracking-wider">
+          icon={<Menu className="w-4 h-4" strokeWidth={1.75} />}
+        />
+        <span className="text-[15px] leading-6 font-semibold text-text">
           VendorGraph
         </span>
-        <div className="w-7" />
+        <div className="w-10" />
       </header>
 
       {/* Desktop collapsible sidebar */}
@@ -255,17 +313,20 @@ export function AppShell({ children }: { children: ReactNode }) {
         id="app-sidebar"
         initial={false}
         animate={{ width: collapsed ? 64 : 240 }}
-        transition={{ duration: prefersReducedMotion ? 0 : 0.18, ease: "easeOut" }}
-        className="hidden lg:block shrink-0 border-r border-zinc-800 bg-zinc-950 overflow-hidden"
+        transition={{
+          duration: prefersReducedMotion ? 0 : 0.2,
+          ease: [0.2, 0, 0, 1],
+        }}
+        className="hidden md:block shrink-0 border-r border-border bg-bg overflow-hidden"
       >
         {renderNavContent(collapsed)}
       </motion.aside>
 
       {/* Mobile overlay drawer */}
       {mobileOpen ? (
-        <div className="lg:hidden fixed inset-0 z-50 flex">
+        <div className="md:hidden fixed inset-0 z-50 flex">
           <div
-            className="fixed inset-0 bg-black/70"
+            className="fixed inset-0 bg-bg/60"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
@@ -275,22 +336,22 @@ export function AppShell({ children }: { children: ReactNode }) {
             role="dialog"
             aria-modal="true"
             aria-label="Navigation"
-            className="relative z-10 w-60 max-w-[80vw] bg-zinc-950 border-r border-zinc-800 h-full flex flex-col"
+            className="relative z-10 w-60 max-w-[80vw] bg-surface border-r border-border shadow-float h-full flex flex-col"
           >
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Close navigation"
-              className="absolute top-2.5 right-2.5 p-1 rounded text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900"
+              className="absolute top-3 right-3 w-10 h-10 inline-flex items-center justify-center rounded-md text-text-2 hover:text-text hover:bg-surface-2 cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" strokeWidth={1.75} />
             </button>
             {renderNavContent(false, () => setMobileOpen(false))}
           </div>
         </div>
       ) : null}
 
-      <main className="flex-1 min-w-0 p-4 lg:p-6">{children}</main>
+      <main className="flex-1 min-w-0 p-4 md:p-8">{children}</main>
     </div>
   );
 }

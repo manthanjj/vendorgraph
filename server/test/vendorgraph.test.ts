@@ -4,10 +4,11 @@ import path from "node:path";
 import type { AxiosInstance } from "axios";
 import { describe, expect, it, vi } from "vitest";
 import { Executor } from "../src/executor/executor.js";
-import type {
-  ApiRequestLogInput,
-  ApiRequestStore,
-  IntegrationStateStore,
+import {
+  type ApiRequestLogInput,
+  type ApiRequestStore,
+  type IntegrationStateStore,
+  MemoryCacheStore,
 } from "../src/executor/stores.js";
 import { matchCatalogDomain } from "../src/modules/vendorgraph/catalog/matcher.js";
 import { extractObservationsFromHtml } from "../src/modules/vendorgraph/extract/html-extractor.js";
@@ -144,6 +145,7 @@ describe("VendorGraph Stage 7 (security, extraction, catalog, runner)", () => {
       http: { get: getMock } as unknown as AxiosInstance,
       store: new MemoryApiStore(),
       stateStore: new NoopStateStore(),
+      cacheStore: new MemoryCacheStore(),
       providerApiKeys: { scrapingdog: "k1" },
     });
 
@@ -153,6 +155,20 @@ describe("VendorGraph Stage 7 (security, extraction, catalog, runner)", () => {
       executor,
       async () => [{ address: "104.18.0.1", family: 4 }],
       tmpDir,
+      // Offline LLM stub: tests must never call the real Gemini API.
+      {
+        name: "stub",
+        isEnabled: () => true,
+        isConfigured: () => true,
+        modelFor: () => "stub",
+        getLastError: () => null,
+        parseStructured: async () =>
+          ({
+            ok: true,
+            data: { items: [] },
+            meta: { api: "stub", credits: 0, durationMs: 1, cacheHit: false },
+          }) as never,
+      },
     );
 
     const events: VendorGraphSseEvent[] = [];
@@ -168,7 +184,12 @@ describe("VendorGraph Stage 7 (security, extraction, catalog, runner)", () => {
       events.push(ev);
     });
 
-    await new Promise((r) => setTimeout(r, 80));
+    // Wait until the run finishes instead of a fixed 80 ms sleep.
+    for (let i = 0; i < 100; i++) {
+      const d = await store.getInvestigation(started.investigation.id);
+      if (d && d.investigation.status !== "RUNNING" && d.investigation.status !== "QUEUED") break;
+      await new Promise((r) => setTimeout(r, 50));
+    }
     unsub();
 
     const detail = await store.getInvestigation(started.investigation.id);

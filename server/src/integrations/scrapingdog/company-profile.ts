@@ -7,7 +7,7 @@ import {
   type ScrapingdogClient,
 } from "./client.js";
 
-// TODO: Docs disagree (10 or 50 credits); confirm real cost and fields on live call
+// Verified 2026-11-30 from https://www.scrapingdog.com/documentation/company-profile-scraper/: 10 credits/request.
 export const COMPANY_PROFILE_CREDITS = 10;
 
 export const CompanyProfileParamsSchema = z.object({

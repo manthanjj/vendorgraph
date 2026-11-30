@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { getLlmProvider } from "../../../providers/llm/openai.js";
+import { getLlmProvider } from "../../../providers/llm/factory.js";
 import type { LlmProvider } from "../../../providers/llm/types.js";
 import {
   validateLlmClassification,

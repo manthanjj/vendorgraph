@@ -6,7 +6,7 @@ import {
   type ScrapingdogClient,
 } from "./client.js";
 
-// TODO: Confirm top-level array key name from real /google_news/v2 response
+// Verified 2026-11-30 from https://www.scrapingdog.com/documentation/google-news-api/: top-level key is news_results.
 export const GOOGLE_NEWS_RESULTS_KEY = "news_results";
 
 export const GoogleNewsParamsSchema = z.object({

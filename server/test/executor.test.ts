@@ -244,8 +244,10 @@ describe("Executor (breaker, fallback, dedupe, budget, LLM env)", () => {
     expect(budget2.used()).toBe(0);
   });
 
-  it("defaults LLM_MODEL_* env vars to existing OPENAI_MODEL_* values", () => {
+  it("defaults LLM_MODEL_* env vars to existing OPENAI_MODEL_* values when LLM_PROVIDER=openai", () => {
     const env = parseEnv({
+      LLM_PROVIDER: "openai",
+      OPENAI_API_KEY: "sk-test",
       OPENAI_MODEL_CLASSIFY: "custom-classify",
       OPENAI_MODEL_EXPLAIN: "custom-explain",
     });

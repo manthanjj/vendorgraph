@@ -12,7 +12,9 @@
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspace=shared && npm run typecheck --workspace=server && npm run typecheck --workspace=web",
     "lint": "eslint .",
+    "lint:colors": "npm run lint:colors --workspace=web",
     "registry:smoke": "npm run registry:smoke --workspace=server --",
+    "registry:list": "npm run registry:list --workspace=server --",
     "eval:plan": "npm run eval:plan --workspace=server --"
   },
   "devDependencies": {

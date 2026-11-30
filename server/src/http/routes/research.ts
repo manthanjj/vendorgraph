@@ -74,7 +74,18 @@ export function createResearchRouter(runner: SessionRunner): Router {
         sendApiError(res, 404, "NOT_FOUND", "Research session not found");
         return;
       }
-      res.json(data);
+      const trimmedTasks = data.tasks.filter(
+        (t) => t.skipReason === "BUDGET_TRIMMED",
+      );
+      res.json({
+        ...data,
+        estimate: {
+          totalTasks: data.tasks.length,
+          keptCount: data.tasks.length - trimmedTasks.length,
+          trimmedCount: trimmedTasks.length,
+          trimmedTasks,
+        },
+      });
     } catch (err) {
       next(err);
     }

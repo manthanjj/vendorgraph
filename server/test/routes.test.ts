@@ -6,6 +6,7 @@ import { createApp } from "../src/app.js";
 import { SessionRunner } from "../src/engine/session-runner.js";
 import { MemoryResearchStore } from "../src/engine/session-store.js";
 import { Executor } from "../src/executor/executor.js";
+import { ScrapingdogClient } from "../src/integrations/scrapingdog/client.js";
 import { OpenAILlmProvider } from "../src/providers/llm/openai.js";
 
 interface InjectResult {
@@ -92,8 +93,9 @@ function makeTestApp() {
   const store = new MemoryResearchStore();
   const llm = new OpenAILlmProvider({ apiKey: "" });
   const runner = new SessionRunner(store, llm);
-  const executor = new Executor({ providerApiKeys: {} });
-  const app = createApp({ runner, executor });
+  const executor = new Executor({ providerApiKeys: { scrapingdog: undefined } });
+  const scrapingdogClient = new ScrapingdogClient({ apiKey: "" });
+  const app = createApp({ runner, executor, scrapingdogClient });
   return { app, store };
 }
 
@@ -219,10 +221,11 @@ describe("HTTP API routes (research & integrations)", () => {
       }>;
     }>();
     expect(json.adapters.length).toBeGreaterThan(0);
-    expect(json.endpoints).toHaveLength(1);
-    expect(json.endpoints[0]?.id).toBe("sd.blinkit_search");
-    expect(json.endpoints[0]?.reportedByProvider?.successRate30d).toBe(97.72);
-    expect(json.endpoints[0]?.measuredByUs.notEnoughData).toBe(true);
+    expect(json.endpoints).toHaveLength(3);
+    const blinkitSearch = json.endpoints.find((e) => e.id === "sd.blinkit_search");
+    expect(blinkitSearch).toBeDefined();
+    expect(blinkitSearch?.reportedByProvider?.successRate30d).toBe(97.72);
+    expect(blinkitSearch?.measuredByUs.notEnoughData).toBe(true);
 
     const singleRes = await inject(app, {
       method: "GET",

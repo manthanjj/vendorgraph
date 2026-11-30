@@ -5,9 +5,12 @@ import {
 } from "@vendorgraph/shared";
 import { type Executor, getExecutor } from "../../executor/executor.js";
 import { DnsAdapter } from "../../integrations/dns/dns.js";
-import { getOpenAIAdapter } from "../../integrations/openai/client.js";
+import { getLlmProvider } from "../../providers/llm/factory.js";
 import { AccountAdapter } from "../../integrations/scrapingdog/account.js";
-import { getScrapingdogClient } from "../../integrations/scrapingdog/client.js";
+import {
+  getScrapingdogClient,
+  ScrapingdogClient,
+} from "../../integrations/scrapingdog/client.js";
 import { CompanyProfileAdapter } from "../../integrations/scrapingdog/company-profile.js";
 import { GoogleJobsAdapter } from "../../integrations/scrapingdog/google-jobs.js";
 import { GoogleNewsAdapter } from "../../integrations/scrapingdog/google-news.js";
@@ -21,9 +24,9 @@ import { sendApiError } from "../middleware/errors.js";
 
 export function createIntegrationsRouter(
   executor: Executor = getExecutor(),
+  client: ScrapingdogClient = getScrapingdogClient(),
 ): Router {
   const router = Router();
-  const client = getScrapingdogClient();
   const scrape = new ScrapeAdapter(client);
   const screenshot = new ScreenshotAdapter(client);
   const account = new AccountAdapter(client);
@@ -33,7 +36,7 @@ export function createIntegrationsRouter(
   const companyProfile = new CompanyProfileAdapter(client);
   const waybackCdx = new WaybackCdxAdapter();
   const dns = new DnsAdapter();
-  const openai = getOpenAIAdapter();
+  const llm = getLlmProvider();
 
   router.get("/", async (req, res, next) => {
     try {
@@ -163,11 +166,11 @@ export function createIntegrationsRouter(
             lastError: dns.getLastError(),
           },
           {
-            name: openai.name,
-            enabled: openai.isEnabled(),
-            configured: openai.isConfigured(),
+            name: llm.name,
+            enabled: llm.isEnabled(),
+            configured: llm.isConfigured(),
             creditsPerCall: 0,
-            lastError: openai.getLastError(),
+            lastError: llm.getLastError(),
           },
         ],
         scrapingdogUsage,

@@ -1,8 +1,7 @@
 import { z } from "zod";
 import type { ApiSpec } from "../../types.js";
 
-// UNVERIFIED: Confirm exact Google Finance credit cost from live account delta
-export const UNVERIFIED_FINANCE_CREDITS = 5;
+// Verified 2026-11-30 via live /account delta (5 credits).
 
 const InputSchema = z.object({
   query: z.string().min(1),
@@ -29,8 +28,7 @@ export const sdGoogleFinanceSpec: ApiSpec<
   auth: "query_api_key",
   input: InputSchema,
   sampleInput: { query: "TATAMOTORS:NSE", hl: "en" },
-  creditCost: () => UNVERIFIED_FINANCE_CREDITS,
-  creditCostUnverified: true,
+  creditCost: () => 5,
   output: OutputSchema,
   normalize: (data) => [
     {
@@ -38,8 +36,8 @@ export const sdGoogleFinanceSpec: ApiSpec<
       data,
     },
   ],
-  timeoutMs: 30_000,
-  maxRetries: 3,
+  timeoutMs: 12_000,
+  maxRetries: 1,
   responseType: "json",
   inScope: true,
 };

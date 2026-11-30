@@ -1,8 +1,7 @@
-import {
-  getLlmProvider,
-  OpenAILlmProvider,
-} from "../../providers/llm/openai.js";
+import { getLlmProvider } from "../../providers/llm/factory.js";
+import { OpenAILlmProvider } from "../../providers/llm/openai.js";
 import type {
+  LlmProvider,
   LlmRole,
   LlmStructuredRequest,
 } from "../../providers/llm/types.js";
@@ -13,6 +12,6 @@ export type StructuredOutputRequest<TSchema extends import("zod").ZodTypeAny> =
 
 export { OpenAILlmProvider as OpenAIAdapter };
 
-export function getOpenAIAdapter(): OpenAILlmProvider {
-  return getLlmProvider() as OpenAILlmProvider;
+export function getOpenAIAdapter(): LlmProvider {
+  return getLlmProvider();
 }

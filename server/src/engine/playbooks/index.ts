@@ -73,7 +73,16 @@ export const PLAYBOOKS: readonly PlaybookDefinition[] = [
   {
     id: "local_landscape",
     name: "Local Landscape",
-    capabilities: ["geocode", "local_listing", "reviews", "photos", "posts"],
+    capabilities: [
+      "local_listing",
+      "reviews",
+      "web_search",
+      "demand_trend",
+      "news",
+      "geocode",
+      "photos",
+      "posts",
+    ],
     disclosures: ["Geocoding data © OpenStreetMap contributors via Nominatim."],
   },
   {

@@ -24,9 +24,15 @@ const RawEnvSchema = z.object({
   DATABASE_URL: optionalNonEmpty,
   DIRECT_URL: optionalNonEmpty,
   SCRAPINGDOG_API_KEY: optionalNonEmpty,
+  LLM_PROVIDER: z.enum(["gemini", "openai"]).default("gemini"),
+  GEMINI_API_KEY: optionalNonEmpty,
+  LLM_BASE_URL: z
+    .string()
+    .url()
+    .default("https://generativelanguage.googleapis.com/v1beta/openai/"),
   OPENAI_API_KEY: optionalNonEmpty,
-  OPENAI_MODEL_CLASSIFY: z.string().min(1).default("gpt-6-luna"),
-  OPENAI_MODEL_EXPLAIN: z.string().min(1).default("gpt-6.2-sol"),
+  OPENAI_MODEL_CLASSIFY: optionalNonEmpty,
+  OPENAI_MODEL_EXPLAIN: optionalNonEmpty,
   LLM_MODEL_PLAN: optionalNonEmpty,
   LLM_MODEL_EXTRACT: optionalNonEmpty,
   LLM_MODEL_REPORT: optionalNonEmpty,
@@ -46,12 +52,44 @@ const RawEnvSchema = z.object({
     .default("info"),
 });
 
-export const EnvSchema = RawEnvSchema.transform((data) => ({
-  ...data,
-  LLM_MODEL_PLAN: data.LLM_MODEL_PLAN ?? data.OPENAI_MODEL_EXPLAIN,
-  LLM_MODEL_EXTRACT: data.LLM_MODEL_EXTRACT ?? data.OPENAI_MODEL_CLASSIFY,
-  LLM_MODEL_REPORT: data.LLM_MODEL_REPORT ?? data.OPENAI_MODEL_EXPLAIN,
-}));
+export const EnvSchema = RawEnvSchema.superRefine((data, ctx) => {
+  if (data.LLM_PROVIDER === "gemini" && !data.GEMINI_API_KEY) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["GEMINI_API_KEY"],
+      message: "GEMINI_API_KEY is required when LLM_PROVIDER=gemini",
+    });
+  }
+  if (data.LLM_PROVIDER === "openai" && !data.OPENAI_API_KEY) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["OPENAI_API_KEY"],
+      message: "OPENAI_API_KEY is required when LLM_PROVIDER=openai",
+    });
+  }
+}).transform((data) => {
+  const defaultPlan =
+    data.LLM_PROVIDER === "openai"
+      ? (data.OPENAI_MODEL_EXPLAIN ?? "gpt-6.2-sol")
+      : "gemini-3.6-flash";
+  const defaultExtract =
+    data.LLM_PROVIDER === "openai"
+      ? (data.OPENAI_MODEL_CLASSIFY ?? "gpt-6-luna")
+      : "gemini-3.5-flash-lite";
+  const defaultReport =
+    data.LLM_PROVIDER === "openai"
+      ? (data.OPENAI_MODEL_EXPLAIN ?? "gpt-6.2-sol")
+      : "gemini-3.6-flash";
+
+  return {
+    ...data,
+    OPENAI_MODEL_CLASSIFY: data.OPENAI_MODEL_CLASSIFY ?? defaultExtract,
+    OPENAI_MODEL_EXPLAIN: data.OPENAI_MODEL_EXPLAIN ?? defaultPlan,
+    LLM_MODEL_PLAN: data.LLM_MODEL_PLAN ?? defaultPlan,
+    LLM_MODEL_EXTRACT: data.LLM_MODEL_EXTRACT ?? defaultExtract,
+    LLM_MODEL_REPORT: data.LLM_MODEL_REPORT ?? defaultReport,
+  };
+});
 
 export type Env = z.infer<typeof EnvSchema>;
 

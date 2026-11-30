@@ -477,3 +477,15 @@ model ProviderStatusReading {
 
   @@index([registryId, readAt])
 }
+
+model ApiCache {
+  paramsHash  String   @id
+  api         String
+  data        Json?
+  textData    String?
+  contentType String?
+  httpStatus  Int
+  storedAt    DateTime @default(now())
+
+  @@index([storedAt])
+}

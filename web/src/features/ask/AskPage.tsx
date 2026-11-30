@@ -1,62 +1,94 @@
-import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
-import { ArrowRight, MapPin } from "lucide-react";
 import type { ResearchMode } from "@vendorgraph/shared";
-import { Button, ErrorBanner } from "../../components/ui";
+import { ArrowRight, MapPin } from "lucide-react";
+import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useNavigate } from "react-router-dom";
+import {
+  Button,
+  Field,
+  InlineAlert,
+  Input,
+  Kbd,
+  List,
+  Row,
+  Section,
+  SegmentedControl,
+  Textarea,
+} from "../../components/ui";
 import { api, ApiClientError } from "../../lib/api";
 
 const MODES: Array<{
-  id: ResearchMode;
+  value: ResearchMode;
   label: string;
-  credits: number;
-  rounds: string;
+  meta: string;
+  summary: string;
 }> = [
-  { id: "QUICK", label: "Quick", credits: 60, rounds: "1 round · 60 credits" },
   {
-    id: "STANDARD",
-    label: "Standard",
-    credits: 200,
-    rounds: "2 rounds · 200 credits",
+    value: "QUICK",
+    label: "Quick",
+    meta: "60 cr",
+    summary: "Up to 60 credits · 1 round",
   },
-  { id: "DEEP", label: "Deep", credits: 500, rounds: "3 rounds · 500 credits" },
+  {
+    value: "STANDARD",
+    label: "Standard",
+    meta: "200 cr",
+    summary: "Up to 200 credits · 2 rounds",
+  },
+  {
+    value: "DEEP",
+    label: "Deep",
+    meta: "500 cr",
+    summary: "Up to 500 credits · 3 rounds",
+  },
 ];
 
 const EXAMPLES = [
   {
-    label: "Bisleri distribution in Jaipur",
+    label: "Market opportunity in Jaipur",
+    category: "Market",
     question: "What is the Bisleri distribution and retail landscape in Jaipur?",
     location: "Jaipur",
   },
   {
-    label: "Tata Salt 1 kg prices",
-    question: "Compare Tata Salt 1 kg prices on Blinkit, Amazon and Flipkart",
-    location: "Jaipur",
-  },
-  {
-    label: "Razorpay web providers",
+    label: "Company technology footprint",
+    category: "VendorGraph",
     question: "What third-party web technology providers does razorpay.com use?",
     location: "",
   },
   {
-    label: "Millet snack demand in India",
-    question: "Analyze consumer demand trends for millet snacks in India",
-    location: "India",
+    label: "Product pricing comparison",
+    category: "Commerce",
+    question: "Compare Tata Salt 1 kg prices on Blinkit, Amazon and Flipkart",
+    location: "Jaipur",
+  },
+  {
+    label: "Competitor landscape",
+    category: "Competition",
+    question: "Compare quick-commerce grocery delivery coverage and pricing in Jaipur",
+    location: "Jaipur",
+  },
+  {
+    label: "Emerging technology research",
+    category: "Academic",
+    question: "What are the latest advances in solar panel recycling methods?",
+    location: "",
   },
 ];
 
 export function AskPage() {
   const navigate = useNavigate();
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [question, setQuestion] = useState("");
   const [location, setLocation] = useState("");
-  const [mode, setMode] = useState<ResearchMode>("STANDARD");
+  const [mode, setMode] = useState<ResearchMode>("QUICK");
+  const [freshData, setFreshData] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<{ code?: string; message: string } | null>(
     null,
   );
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!question.trim()) return;
+  const submitResearch = async () => {
+    if (!question.trim() || submitting) return;
     setError(null);
     setSubmitting(true);
     try {
@@ -64,6 +96,7 @@ export function AskPage() {
         question: question.trim(),
         mode,
         location: location.trim() || undefined,
+        freshData: freshData || undefined,
       });
       navigate(`/research/${res.id}`);
     } catch (err) {
@@ -71,7 +104,10 @@ export function AskPage() {
         setError({ code: err.code, message: err.message });
       } else {
         setError({
-          message: err instanceof Error ? err.message : "Failed to start research",
+          message:
+            err instanceof Error
+              ? err.message
+              : "Couldn't start the research. Check the server is running.",
         });
       }
     } finally {
@@ -79,128 +115,162 @@ export function AskPage() {
     }
   };
 
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    void submitResearch();
+  };
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+      e.preventDefault();
+      void submitResearch();
+    }
+  };
+
+  const selectedMode = MODES.find((m) => m.value === mode) ?? MODES[0]!;
+
   return (
-    <div className="max-w-3xl mx-auto space-y-6 py-4">
-      <div className="space-y-1">
-        <h1 className="text-lg font-semibold text-zinc-100">
-          Ask a research question
+    <div className="max-w-[820px] mx-auto pt-2 md:pt-8">
+      <header>
+        <div className="text-[11px] leading-4 font-mono uppercase tracking-[0.06em] text-text-3 mb-2">
+          VendorGraph / Research
+        </div>
+        <h1 className="text-[30px] sm:text-[34px] leading-[38px] sm:leading-[42px] font-semibold text-text tracking-[-0.02em]">
+          What are we looking into?
         </h1>
-        <p className="text-xs text-zinc-400">
-          Evidence-graded intelligence across web search, maps, quick commerce,
-          news, and market data. Unsupported questions are flagged inline.
+        <p className="text-[15px] leading-6 text-text-2 mt-2 max-w-[60ch]">
+          Investigate companies, markets, products, and emerging opportunities
+          through evidence-backed research.
         </p>
-      </div>
+      </header>
 
-      {error ? (
-        <ErrorBanner code={error.code} message={error.message} />
-      ) : null}
-
-      <form
-        onSubmit={handleSubmit}
-        className="border border-zinc-800 bg-zinc-900/30 rounded p-4 space-y-4"
-      >
-        <div>
-          <label
-            htmlFor="ask-question"
-            className="block text-xs font-medium text-zinc-300 mb-1.5"
+      <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+        <Field label="Research question" htmlFor="ask-question">
+          <div
+            ref={(el) => {
+              const ta = el?.querySelector("textarea");
+              if (ta) textareaRef.current = ta;
+            }}
           >
-            Research question
-          </label>
-          <textarea
-            id="ask-question"
-            rows={3}
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            placeholder="e.g., What is the Bisleri distribution and retail landscape in Jaipur?"
-            className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500"
-            required
-            minLength={3}
+            <Textarea
+              id="ask-question"
+              minRows={3}
+              maxRows={10}
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="e.g., What is the Bisleri distribution and retail landscape in Jaipur?"
+              required
+              minLength={3}
+            />
+          </div>
+        </Field>
+
+        {error ? (
+          <InlineAlert
+            tone="danger"
+            message={error.message}
+            code={error.code}
+            onRetry={() => void submitResearch()}
           />
-        </div>
+        ) : null}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div>
-            <span className="block text-xs font-medium text-zinc-300 mb-1.5">
-              Depth & budget
-            </span>
-            <div className="grid grid-cols-3 gap-1.5">
-              {MODES.map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setMode(m.id)}
-                  className={`px-2 py-1.5 rounded border text-left transition-colors ${
-                    mode === m.id
-                      ? "border-indigo-500 bg-indigo-950/40 text-zinc-100"
-                      : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700"
-                  }`}
-                >
-                  <div className="text-xs font-medium">{m.label}</div>
-                  <div className="text-[10px] font-mono text-zinc-400">
-                    {m.credits} cr
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="ask-location"
-              className="block text-xs font-medium text-zinc-300 mb-1.5"
-            >
-              Location (optional)
-            </label>
-            <div className="relative">
-              <MapPin className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-2.5" />
-              <input
-                id="ask-location"
-                type="text"
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                placeholder="e.g., Jaipur, India"
-                className="w-full bg-zinc-950 border border-zinc-800 rounded pl-8 pr-3 py-1.5 text-xs text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500"
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-end gap-4 flex-1">
+            <Field label="Depth" className="shrink-0">
+              <SegmentedControl
+                aria-label="Research depth"
+                value={mode}
+                onChange={setMode}
+                options={MODES}
               />
-            </div>
+            </Field>
+
+            <Field
+              label="Location (optional)"
+              htmlFor="ask-location"
+              className="flex-1 max-w-xs"
+            >
+              <div className="relative">
+                <MapPin
+                  className="w-4 h-4 text-text-3 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  strokeWidth={1.75}
+                />
+                <Input
+                  id="ask-location"
+                  type="text"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="e.g., Jaipur, India"
+                  className="pl-9"
+                />
+              </div>
+            </Field>
           </div>
+
+          <Button
+            type="submit"
+            variant="primary"
+            loading={submitting}
+            disabled={question.trim().length < 3}
+            icon={<ArrowRight className="w-4 h-4" strokeWidth={1.75} />}
+          >
+            <span>Run research</span>
+            <Kbd className="hidden sm:inline-flex bg-accent-fg/15 border-accent-fg/25 text-accent-fg">
+              ⌘↵
+            </Kbd>
+          </Button>
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-zinc-800/80">
-          <span className="text-[11px] font-mono text-zinc-400">
-            {MODES.find((m) => m.id === mode)?.rounds}
-          </span>
-          <Button type="submit" disabled={submitting || question.trim().length < 3}>
-            {submitting ? "Starting..." : "Run research"}
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Button>
+        <div className="flex flex-wrap items-center justify-between gap-4 text-[12px] leading-4 font-mono text-text-3 tabular-nums">
+          <div className="flex items-center gap-4">
+            <span>{selectedMode.summary}</span>
+            <label className="inline-flex items-center gap-1.5 cursor-pointer text-text-2 hover:text-text select-none">
+              <input
+                type="checkbox"
+                checked={freshData}
+                onChange={(e) => setFreshData(e.target.checked)}
+                className="accent-accent rounded-sm"
+              />
+              <span>Fresh data</span>
+            </label>
+          </div>
+          <span>{question.trim().length} chars</span>
         </div>
       </form>
 
-      <div className="space-y-2">
-        <div className="text-xs font-medium text-zinc-400">
-          Example questions
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <Section
+        title="Example research prompts"
+        description="Select a prompt to populate the composer."
+        divider
+      >
+        <List>
           {EXAMPLES.map((ex) => (
-            <button
+            <Row
               key={ex.label}
-              type="button"
               onClick={() => {
                 setQuestion(ex.question);
                 setLocation(ex.location);
+                textareaRef.current?.focus();
               }}
-              className="text-left border border-zinc-800 bg-zinc-900/20 hover:bg-zinc-900/60 hover:border-zinc-700 rounded p-2.5 transition-colors"
+              trailing={
+                <span className="hidden sm:inline font-mono text-[11px] text-text-3">
+                  {ex.category}
+                </span>
+              }
             >
-              <div className="text-xs font-medium text-zinc-200">
-                {ex.label}
+              <div className="min-w-0">
+                <div className="text-[15px] leading-6 font-medium text-text">
+                  {ex.label}
+                </div>
+                <div className="text-[13px] leading-5 text-text-2 truncate">
+                  {ex.question}
+                </div>
               </div>
-              <div className="text-[11px] text-zinc-400 truncate mt-0.5">
-                {ex.question}
-              </div>
-            </button>
+            </Row>
           ))}
-        </div>
-      </div>
+        </List>
+      </Section>
     </div>
   );
 }

@@ -7,7 +7,7 @@ import {
   buildWaybackRawUrl,
   parseWaybackTimestamp,
 } from "../../../integrations/wayback/cdx.js";
-import { getLlmProvider } from "../../../providers/llm/openai.js";
+import { getLlmProvider } from "../../../providers/llm/factory.js";
 import type { LlmProvider } from "../../../providers/llm/types.js";
 import { sdGoogleNewsV2Spec } from "../../../registry/apis/news/sd-google-news-v2.js";
 import { sdGoogleSearchLightSpec } from "../../../registry/apis/search/sd-google-search-light.js";

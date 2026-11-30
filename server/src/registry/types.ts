@@ -83,6 +83,7 @@ export type AdapterErrorCode =
   | "RATE_LIMITED"
   | "TIMEOUT"
   | "INVALID_RESPONSE"
+  | "LLM_INVALID_OUTPUT"
   | "BUDGET_EXCEEDED"
   | "BREAKER_OPEN";
 
@@ -104,6 +105,8 @@ export interface AdapterMeta {
   httpStatus?: number;
   apiRequestId?: string;
   fallbackFrom?: string;
+  modelUsed?: string;
+  tokensUsed?: number;
 }
 
 export type AdapterResult<T> =

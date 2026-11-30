@@ -38,9 +38,17 @@ import {
 import {
   Button,
   EmptyState,
-  ErrorBanner,
+  EvidenceLabel,
+  Field,
+  InlineAlert,
+  Input,
+  List,
+  PageHeader,
+  Row,
+  SegmentedControl,
+  Select,
   Skeleton,
-  StateBadge,
+  StatusDot,
 } from "../../components/ui";
 import { api, ApiClientError } from "../../lib/api";
 import { RelationshipEvidenceDrawer } from "./RelationshipEvidenceDrawer";
@@ -84,7 +92,7 @@ function CompanyNode({ data }: NodeProps) {
   const dimmed = Boolean(data.dimmed);
   return (
     <div
-      className={`px-2.5 py-1.5 rounded-sm border-2 border-indigo-500 bg-zinc-950 text-zinc-100 text-xs font-mono ${
+      className={`px-2.5 py-1.5 rounded-md border border-border-strong bg-surface text-text text-[12px] font-mono ${
         dimmed ? "opacity-25" : "opacity-100"
       }`}
     >
@@ -101,7 +109,7 @@ function ProviderNode({ data }: NodeProps) {
   const dimmed = Boolean(data.dimmed);
   return (
     <div
-      className={`px-2.5 py-1.5 rounded-full border border-zinc-600 bg-zinc-900 text-zinc-200 text-xs flex items-center gap-1.5 ${
+      className={`px-3 py-1.5 rounded-full border border-accent bg-surface text-text text-[12px] flex items-center gap-1.5 ${
         dimmed ? "opacity-25" : "opacity-100"
       }`}
     >
@@ -125,17 +133,17 @@ function edgeStyleForClass(relClass: string): {
 } {
   switch (relClass) {
     case "OBSERVED_TECHNICAL":
-      return { stroke: "#34d399", strokeWidth: 2 };
+      return { stroke: "var(--success)", strokeWidth: 2 };
     case "OBSERVED_DNS":
-      return { stroke: "#38bdf8", strokeWidth: 1 };
+      return { stroke: "var(--info)", strokeWidth: 1.25 };
     case "REPORTED":
-      return { stroke: "#818cf8", strokeWidth: 1.5, strokeDasharray: "6 3" };
+      return { stroke: "var(--accent)", strokeWidth: 1.5, strokeDasharray: "6 3" };
     case "HIRING_SIGNAL":
-      return { stroke: "#fbbf24", strokeWidth: 1.5, strokeDasharray: "2 3" };
+      return { stroke: "var(--warning)", strokeWidth: 1.5, strokeDasharray: "2 3" };
     case "INFERRED":
-      return { stroke: "#f59e0b", strokeWidth: 1, strokeDasharray: "4 4" };
+      return { stroke: "var(--warning)", strokeWidth: 1, strokeDasharray: "4 4" };
     default:
-      return { stroke: "#71717a", strokeWidth: 1, strokeDasharray: "2 4" };
+      return { stroke: "var(--text-3)", strokeWidth: 1, strokeDasharray: "2 4" };
   }
 }
 
@@ -331,109 +339,99 @@ export function GraphPage() {
   const selectedProvider = providers.find((p) => p.id === selectedProviderId);
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-base font-semibold text-zinc-100">
-            Company & Vendor — Dependency Graph
-          </h1>
-          <p className="text-xs text-zinc-400">
-            Cross-company web supply chain and provider blast radius replay.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <Link to="/vendorgraph">
-            <Button variant="secondary">Investigate</Button>
-          </Link>
-          <div className="inline-flex border border-zinc-800 rounded overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setMode("industry")}
-              className={`px-3 py-1.5 text-xs font-medium ${
-                mode === "industry"
-                  ? "bg-indigo-600 text-white"
-                  : "bg-zinc-950 text-zinc-400 hover:text-zinc-200"
-              }`}
-            >
-              Industry
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("blast")}
-              className={`px-3 py-1.5 text-xs font-medium ${
-                mode === "blast"
-                  ? "bg-indigo-600 text-white"
-                  : "bg-zinc-950 text-zinc-400 hover:text-zinc-200"
-              }`}
-            >
-              Blast radius
-            </button>
+    <div className="max-w-[1200px] mx-auto space-y-6">
+      <PageHeader
+        title="Supply Chain Graph"
+        description="Cross-company web supply chain and provider blast radius replay."
+        actions={
+          <div className="flex flex-wrap items-center gap-3">
+            <Link to="/vendorgraph">
+              <Button variant="secondary" size="sm">
+                Investigate
+              </Button>
+            </Link>
+            <SegmentedControl
+              aria-label="Graph mode"
+              value={mode}
+              onChange={setMode}
+              options={[
+                { value: "industry", label: "Industry" },
+                { value: "blast", label: "Blast radius" },
+              ]}
+            />
           </div>
-        </div>
-      </div>
+        }
+      />
 
       {error ? (
-        <ErrorBanner code={error.code} message={error.message} />
+        <InlineAlert tone="danger" code={error.code} message={error.message} />
       ) : null}
 
       {mode === "industry" ? (
-        <div className="space-y-3">
-          <div className="flex flex-wrap gap-2">
-            <select
-              value={minClass}
-              onChange={(e) => setMinClass(e.target.value)}
-              className="bg-zinc-950 border border-zinc-800 rounded px-2.5 py-1.5 text-xs text-zinc-200"
-            >
-              <option value="OBSERVED">Min tier: Observed</option>
-              <option value="ALL">Min tier: All (incl. Candidate)</option>
-            </select>
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="bg-zinc-950 border border-zinc-800 rounded px-2.5 py-1.5 text-xs text-zinc-200"
-            >
-              <option value="">All categories</option>
-              <option value="PAYMENTS">PAYMENTS</option>
-              <option value="KYC_IDENTITY">KYC_IDENTITY</option>
-              <option value="ANALYTICS">ANALYTICS</option>
-              <option value="TAG_MANAGER">TAG_MANAGER</option>
-              <option value="ADVERTISING">ADVERTISING</option>
-              <option value="CUSTOMER_SUPPORT">CUSTOMER_SUPPORT</option>
-              <option value="MARKETING">MARKETING</option>
-              <option value="CDN_CLOUD">CDN_CLOUD</option>
-              <option value="MONITORING">MONITORING</option>
-              <option value="BOT_PROTECTION">BOT_PROTECTION</option>
-              <option value="FONTS_MAPS">FONTS_MAPS</option>
-            </select>
-            <select
-              value={companyFilter}
-              onChange={(e) => setCompanyFilter(e.target.value)}
-              className="bg-zinc-950 border border-zinc-800 rounded px-2.5 py-1.5 text-xs text-zinc-200"
-            >
-              <option value="">All companies</option>
-              {companies.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.domain}
-                </option>
-              ))}
-            </select>
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl">
+            <Field label="Minimum tier" htmlFor="graph-min-tier">
+              <Select
+                id="graph-min-tier"
+                value={minClass}
+                onChange={(e) => setMinClass(e.target.value)}
+              >
+                <option value="OBSERVED">Observed</option>
+                <option value="ALL">All (incl. Candidate)</option>
+              </Select>
+            </Field>
+            <Field label="Category" htmlFor="graph-category">
+              <Select
+                id="graph-category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                <option value="">All categories</option>
+                <option value="PAYMENTS">PAYMENTS</option>
+                <option value="KYC_IDENTITY">KYC_IDENTITY</option>
+                <option value="ANALYTICS">ANALYTICS</option>
+                <option value="TAG_MANAGER">TAG_MANAGER</option>
+                <option value="ADVERTISING">ADVERTISING</option>
+                <option value="CUSTOMER_SUPPORT">CUSTOMER_SUPPORT</option>
+                <option value="MARKETING">MARKETING</option>
+                <option value="CDN_CLOUD">CDN_CLOUD</option>
+                <option value="MONITORING">MONITORING</option>
+                <option value="BOT_PROTECTION">BOT_PROTECTION</option>
+                <option value="FONTS_MAPS">FONTS_MAPS</option>
+              </Select>
+            </Field>
+            <Field label="Company" htmlFor="graph-company">
+              <Select
+                id="graph-company"
+                value={companyFilter}
+                onChange={(e) => setCompanyFilter(e.target.value)}
+              >
+                <option value="">All companies</option>
+                {companies.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.domain}
+                  </option>
+                ))}
+              </Select>
+            </Field>
           </div>
 
           {loadingGraph ? (
-            <Skeleton className="h-[480px] w-full" />
+            <Skeleton className="h-[520px] w-full" />
           ) : flowNodes.length === 0 ? (
             <EmptyState
               title="No graph relationships yet"
               description="Investigate one or more companies to populate the industry dependency graph."
               action={
                 <Link to="/vendorgraph">
-                  <Button>Investigate a company</Button>
+                  <Button variant="primary" size="sm">
+                    Investigate a company
+                  </Button>
                 </Link>
               }
             />
           ) : (
-            <div className="h-[520px] border border-zinc-800 rounded bg-zinc-950">
+            <div className="relative h-[560px] -mx-4 md:-mx-8 border-y border-border bg-bg">
               <ReactFlow
                 nodes={flowNodes}
                 edges={flowEdges}
@@ -448,44 +446,50 @@ export function GraphPage() {
               >
                 <Controls />
                 <MiniMap
-                  nodeColor="#3f3f46"
-                  maskColor="rgba(9, 9, 11, 0.7)"
+                  nodeColor="var(--border-strong)"
+                  maskColor="var(--bg)"
                 />
               </ReactFlow>
+
+              {/* Floating legend */}
+              <div className="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-3 px-3 py-2 rounded-lg bg-surface border border-border shadow-float text-[12px] text-text-2">
+                <span className="inline-flex items-center gap-1.5">
+                  <StatusDot tone="success" />
+                  Observed
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <StatusDot tone="info" />
+                  DNS
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <StatusDot tone="accent" />
+                  Reported
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <StatusDot tone="warning" />
+                  Inferred
+                </span>
+              </div>
             </div>
           )}
         </div>
       ) : (
-        <div className="space-y-4">
-          <div className="border border-zinc-800 bg-zinc-900/20 rounded p-3 flex flex-wrap items-end gap-3">
-            <div className="flex-1 min-w-[200px]">
-              <label
-                htmlFor="blast-provider-q"
-                className="block text-xs text-zinc-400 mb-1"
-              >
-                Search provider
-              </label>
-              <input
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+            <Field label="Search provider" htmlFor="blast-provider-q">
+              <Input
                 id="blast-provider-q"
                 type="text"
                 value={providerQuery}
                 onChange={(e) => setProviderQuery(e.target.value)}
                 placeholder="e.g., Cloudflare, polyfill.io..."
-                className="w-full bg-zinc-950 border border-zinc-800 rounded px-2.5 py-1.5 text-xs text-zinc-100 placeholder:text-zinc-600"
               />
-            </div>
-            <div className="min-w-[200px]">
-              <label
-                htmlFor="blast-provider-sel"
-                className="block text-xs text-zinc-400 mb-1"
-              >
-                Provider
-              </label>
-              <select
+            </Field>
+            <Field label="Provider" htmlFor="blast-provider-sel">
+              <Select
                 id="blast-provider-sel"
                 value={selectedProviderId}
                 onChange={(e) => setSelectedProviderId(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded px-2.5 py-1.5 text-xs text-zinc-200"
               >
                 <option value="">Select provider...</option>
                 {matchingProviders.map((p) => (
@@ -493,38 +497,26 @@ export function GraphPage() {
                     {p.name}
                   </option>
                 ))}
-              </select>
-            </div>
-            <div>
-              <label
-                htmlFor="blast-from"
-                className="block text-xs text-zinc-400 mb-1"
-              >
-                From
-              </label>
-              <input
+              </Select>
+            </Field>
+            <Field label="From" htmlFor="blast-from">
+              <Input
                 id="blast-from"
                 type="date"
                 value={fromDate}
                 onChange={(e) => setFromDate(e.target.value)}
-                className="bg-zinc-950 border border-zinc-800 rounded px-2.5 py-1.5 text-xs font-mono text-zinc-200"
+                className="font-mono"
               />
-            </div>
-            <div>
-              <label
-                htmlFor="blast-to"
-                className="block text-xs text-zinc-400 mb-1"
-              >
-                To
-              </label>
-              <input
+            </Field>
+            <Field label="To" htmlFor="blast-to">
+              <Input
                 id="blast-to"
                 type="date"
                 value={toDate}
                 onChange={(e) => setToDate(e.target.value)}
-                className="bg-zinc-950 border border-zinc-800 rounded px-2.5 py-1.5 text-xs font-mono text-zinc-200"
+                className="font-mono"
               />
-            </div>
+            </Field>
           </div>
 
           {!selectedProviderId ? (
@@ -535,14 +527,14 @@ export function GraphPage() {
           ) : loadingBlast ? (
             <Skeleton className="h-80 w-full" />
           ) : blastResult ? (
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8 items-start">
               {/* Hand-written radial SVG layout */}
-              <div className="border border-zinc-800 bg-zinc-950 rounded p-4 flex flex-col items-center justify-center">
-                <div className="w-full flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono text-zinc-400">
+              <div className="py-4 flex flex-col items-center justify-center">
+                <div className="w-full flex items-center justify-between mb-4">
+                  <span className="text-[13px] font-mono text-text-2 tabular-nums">
                     Affected companies: {blastResult.totalCompanies}
                   </span>
-                  <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 border border-amber-700 bg-amber-950/40 text-amber-300 rounded">
+                  <span className="text-[12px] font-mono text-warning">
                     Scenario
                   </span>
                 </div>
@@ -562,7 +554,7 @@ export function GraphPage() {
                           cy={210}
                           r={radius}
                           fill="none"
-                          stroke="#27272a"
+                          stroke="var(--border)"
                           strokeWidth={1}
                         />
                         {hits.map((h, hIdx) => {
@@ -578,14 +570,14 @@ export function GraphPage() {
                                 y1={210}
                                 x2={x}
                                 y2={y}
-                                stroke="#3f3f46"
+                                stroke="var(--border-strong)"
                                 strokeWidth={1}
                               />
-                              <circle cx={x} cy={y} r={5} fill="#818cf8" />
+                              <circle cx={x} cy={y} r={5} fill="var(--accent)" />
                               <text
                                 x={x + 8}
                                 y={y + 3}
-                                fill="#e4e4e7"
+                                fill="var(--text)"
                                 fontSize="9"
                                 fontFamily="monospace"
                               >
@@ -597,12 +589,12 @@ export function GraphPage() {
                       </g>
                     );
                   })}
-                  <circle cx={210} cy={210} r={18} fill="#4f46e5" />
+                  <circle cx={210} cy={210} r={18} fill="var(--accent)" />
                   <text
                     x={210}
                     y={213}
                     textAnchor="middle"
-                    fill="#ffffff"
+                    fill="var(--accent-fg)"
                     fontSize="9"
                     fontFamily="monospace"
                   >
@@ -611,39 +603,38 @@ export function GraphPage() {
                 </svg>
               </div>
 
-              {/* Side table */}
-              <div className="border border-zinc-800 rounded p-3 space-y-2">
-                <div className="text-xs font-mono uppercase tracking-wider text-zinc-400">
-                  Impacted Companies ({blastResult.totalCompanies})
+              {/* Side list */}
+              <div className="space-y-3 border-t lg:border-t-0 lg:border-l border-border pt-6 lg:pt-0 lg:pl-6">
+                <div className="text-[12px] leading-4 font-medium uppercase tracking-[0.06em] text-text-3">
+                  Impacted companies ({blastResult.totalCompanies})
                 </div>
                 {blastResult.totalCompanies === 0 ? (
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-[13px] text-text-3">
                     No companies observed for this provider in the selected
                     window.
                   </p>
                 ) : (
-                  <div className="space-y-2 max-h-96 overflow-y-auto">
+                  <List>
                     {Object.entries(blastResult.byClass).map(([cls, hits]) =>
                       hits.map((h) => (
-                        <div
+                        <Row
                           key={`${cls}-${h.companyId}`}
-                          className="border border-zinc-800 bg-zinc-950 rounded p-2 text-xs space-y-1"
+                          trailing={<EvidenceLabel state={cls} />}
                         >
-                          <div className="flex items-center justify-between">
-                            <span className="font-mono text-zinc-100">
+                          <div className="min-w-0">
+                            <div className="font-mono text-[13px] text-text truncate">
                               {h.companyDomain}
-                            </span>
-                            <StateBadge state={cls} />
+                            </div>
+                            <div className="text-[12px] font-mono text-text-3 tabular-nums">
+                              {h.evidenceCount} evidence ·{" "}
+                              {new Date(h.firstObservedAt).toLocaleDateString()} –{" "}
+                              {new Date(h.lastObservedAt).toLocaleDateString()}
+                            </div>
                           </div>
-                          <div className="text-[10px] font-mono text-zinc-500">
-                            evidence: {h.evidenceCount} ·{" "}
-                            {new Date(h.firstObservedAt).toLocaleDateString()} –{" "}
-                            {new Date(h.lastObservedAt).toLocaleDateString()}
-                          </div>
-                        </div>
+                        </Row>
                       )),
                     )}
-                  </div>
+                  </List>
                 )}
               </div>
             </div>

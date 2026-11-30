@@ -17,7 +17,10 @@ export const ApiErrorResponseSchema = z.object({
 
 export type ApiErrorResponse = z.infer<typeof ApiErrorResponseSchema>;
 
-export const ResearchModeSchema = z.enum(["QUICK", "STANDARD", "DEEP"]);
+export const ResearchModeSchema = z.preprocess(
+  (v) => (typeof v === "string" ? v.trim().toUpperCase() : v),
+  z.enum(["QUICK", "STANDARD", "DEEP"]),
+);
 export type ResearchMode = z.infer<typeof ResearchModeSchema>;
 
 export const CreateResearchRequestSchema = z.object({
@@ -25,6 +28,7 @@ export const CreateResearchRequestSchema = z.object({
   mode: ResearchModeSchema.optional(),
   location: z.string().trim().min(1).max(200).optional(),
   playbookHint: z.string().trim().min(1).max(100).optional(),
+  freshData: z.boolean().optional(),
 });
 export type CreateResearchRequest = z.infer<typeof CreateResearchRequestSchema>;
 

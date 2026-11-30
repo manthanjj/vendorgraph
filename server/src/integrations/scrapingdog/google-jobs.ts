@@ -7,7 +7,7 @@ import {
   type ScrapingdogClient,
 } from "./client.js";
 
-// TODO: Confirm top-level key name from real /google_jobs response
+// Verified 2026-11-30 from https://www.scrapingdog.com/documentation/google-jobs-api/: top-level key is jobs_results.
 export const GOOGLE_JOBS_RESULTS_KEY = "jobs_results";
 
 export const GoogleJobsParamsSchema = z.object({
