@@ -77,6 +77,49 @@ enum ChangeType {
   POSSIBLE_MIGRATION
 }
 
+enum ResearchMode {
+  QUICK
+  STANDARD
+  DEEP
+}
+
+enum ResearchSessionStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  PARTIAL
+  FAILED
+  CANCELLED
+}
+
+enum ResearchTaskStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  SKIPPED
+}
+
+enum ClaimState {
+  OBSERVED
+  OFFICIAL
+  CORROBORATED
+  INFERRED
+  ESTIMATED
+  FORECAST
+  UNVERIFIED
+  CONFLICTING
+}
+
+enum EndpointMaturity {
+  DISCOVERED
+  DOCUMENTED
+  IMPLEMENTED
+  TESTED
+  LIVE_VERIFIED
+  PRODUCTION_READY
+}
+
 model Company {
   id             String        @id @default(cuid())
   name           String
@@ -142,12 +185,20 @@ model ApiRequest {
   durationMs      Int
   cacheHit        Boolean        @default(false)
   errorCode       String?
+  taskId          String?
+  task            ResearchTask?  @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  registryId      String?
+  retryCount      Int            @default(0)
+  errorType       String?
+  providerMeta    Json?
   createdAt       DateTime       @default(now())
   artifacts       Artifact[]
   evidences       Evidence[]
+  sources         Source[]
 
   @@index([paramsHash])
   @@index([investigationId])
+  @@index([registryId, createdAt])
 }
 
 model Artifact {
@@ -276,4 +327,153 @@ model InvestigationLog {
   createdAt       DateTime      @default(now())
 
   @@index([investigationId, createdAt])
+}
+
+model ResearchSession {
+  id              String                @id @default(cuid())
+  question        String
+  mode            ResearchMode          @default(STANDARD)
+  budgetCredits   Int
+  creditsUsed     Int                   @default(0)
+  status          ResearchSessionStatus @default(QUEUED)
+  playbookIds     String[]
+  location        String?
+  timeContext     String?
+  parentSessionId String?
+  parentSession   ResearchSession?      @relation("SessionFollowups", fields: [parentSessionId], references: [id], onDelete: SetNull)
+  childSessions   ResearchSession[]     @relation("SessionFollowups")
+  stopReason      String?
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+  tasks           ResearchTask[]
+  claims          Claim[]
+  reports         Report[]
+
+  @@index([createdAt])
+}
+
+model ResearchTask {
+  id         String             @id @default(cuid())
+  sessionId  String
+  session    ResearchSession    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  capability String
+  registryId String
+  input      Json
+  dependsOn  String[]
+  priority   Int                @default(0)
+  status     ResearchTaskStatus @default(PENDING)
+  round      Int                @default(1)
+  skipReason String?
+  createdAt  DateTime           @default(now())
+  apiRequests ApiRequest[]
+
+  @@index([sessionId, round])
+}
+
+model Source {
+  id           String      @id @default(cuid())
+  url          String
+  title        String?
+  publisher    String?
+  publishedAt  DateTime?
+  retrievedAt  DateTime    @default(now())
+  apiRequestId String?
+  apiRequest   ApiRequest? @relation(fields: [apiRequestId], references: [id], onDelete: SetNull)
+  rawPath      String?
+  contentHash  String
+  records      Record[]
+  claimEvidences ClaimEvidence[]
+
+  @@unique([contentHash, url])
+}
+
+model Entity {
+  id           String   @id @default(cuid())
+  type         String
+  name         String
+  canonicalKey String
+  createdAt    DateTime @default(now())
+  records      Record[]
+
+  @@unique([type, canonicalKey])
+}
+
+model Record {
+  id             String          @id @default(cuid())
+  sourceId       String
+  source         Source          @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  kind           String
+  data           Json
+  entityId       String?
+  entity         Entity?         @relation(fields: [entityId], references: [id], onDelete: SetNull)
+  createdAt      DateTime        @default(now())
+  claimEvidences ClaimEvidence[]
+
+  @@index([sourceId])
+  @@index([entityId])
+}
+
+model Claim {
+  id         String          @id @default(cuid())
+  sessionId  String
+  session    ResearchSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sectionKey String
+  text       String
+  state      ClaimState
+  confidence Float
+  createdAt  DateTime        @default(now())
+  evidences  ClaimEvidence[]
+
+  @@index([sessionId])
+}
+
+model ClaimEvidence {
+  id       String  @id @default(cuid())
+  claimId  String
+  claim    Claim   @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  recordId String?
+  record   Record? @relation(fields: [recordId], references: [id], onDelete: SetNull)
+  sourceId String?
+  source   Source? @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  quote    String?
+
+  @@index([claimId])
+}
+
+model Report {
+  id        String          @id @default(cuid())
+  sessionId String
+  session   ResearchSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  version   Int             @default(1)
+  sections  Json
+  saved     Boolean         @default(false)
+  createdAt DateTime        @default(now())
+
+  @@index([sessionId, version])
+}
+
+model IntegrationState {
+  id            String           @id @default(cuid())
+  registryId    String           @unique
+  maturity      EndpointMaturity @default(DISCOVERED)
+  enabled       Boolean          @default(true)
+  lastSuccessAt DateTime?
+  lastFailureAt DateTime?
+  lastSmokeAt   DateTime?
+  reviewedBy    String?
+  notes         String?
+  updatedAt     DateTime         @updatedAt
+}
+
+model ProviderStatusReading {
+  id              String   @id @default(cuid())
+  registryId      String
+  successRate30d  Float?
+  lastHourSuccess Float?
+  avgLatencyMs    Int?
+  readAt          DateTime
+  sourceUrl       String
+  method          String
+
+  @@index([registryId, readAt])
 }

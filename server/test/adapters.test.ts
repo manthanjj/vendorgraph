@@ -42,7 +42,7 @@ describe("Stage 4 part 2 adapters", () => {
   it("parses real Wayback CDX fixture and builds id_ raw archive URLs", async () => {
     const fixturePath = path.resolve(
       import.meta.dirname,
-      "fixtures/wayback-cdx.json",
+      "fixtures/live/wayback-cdx.json",
     );
     const fixtureData = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
     const getMock = vi.fn().mockResolvedValue(makeAxiosResponse(fixtureData));
@@ -65,7 +65,7 @@ describe("Stage 4 part 2 adapters", () => {
   });
 
   it("parses real DNS fixture and ignores ENODATA/ENOTFOUND", async () => {
-    const fixturePath = path.resolve(import.meta.dirname, "fixtures/dns.json");
+    const fixturePath = path.resolve(import.meta.dirname, "fixtures/live/dns.json");
     const fixtureData = JSON.parse(fs.readFileSync(fixturePath, "utf8")) as {
       txt: string[][];
       mx: Array<{ exchange: string; priority: number }>;

@@ -7,3 +7,4 @@ server/data
 dist
 build
 *.tsbuildinfo
+Claude outputs/

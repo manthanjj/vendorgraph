@@ -1,0 +1,24 @@
+{
+  "readAt": "2026-11-30T21:00:00+05:30",
+  "window": "last 30 days, hourly",
+  "sourceUrlPattern": "https://www.scrapingdog.com/status/apis/<page>/",
+  "readings": [
+    { "page": "google-search-api", "variant": "advance", "success30d": 77.34, "lastHour": 87.23, "avgLatencyS": 15.16, "sourceUrl": "https://www.scrapingdog.com/status/apis/google-search-api/" },
+    { "page": "google-search-light-api", "variant": "light", "success30d": 89.34, "lastHour": 99.72, "avgLatencyS": 4.83, "sourceUrl": "https://www.scrapingdog.com/status/apis/google-search-light-api/" },
+    { "page": "google-news-v2-api", "success30d": 99.02, "lastHour": 99.88, "avgLatencyS": 1.32, "sourceUrl": "https://www.scrapingdog.com/status/apis/google-news-v2-api/" },
+    { "page": "google-news-api", "variant": "advance", "success30d": 86.22, "lastHour": 93.05, "avgLatencyS": 9.92, "sourceUrl": "https://www.scrapingdog.com/status/apis/google-news-api/" },
+    { "page": "google-maps-search-api", "success30d": 98.56, "lastHour": 99.87, "avgLatencyS": 1.11, "sourceUrl": "https://www.scrapingdog.com/status/apis/google-maps-search-api/" },
+    { "page": "google-maps-reviews-api", "success30d": 99.80, "lastHour": 100.00, "avgLatencyS": 1.14, "sourceUrl": "https://www.scrapingdog.com/status/apis/google-maps-reviews-api/" },
+    { "page": "google-maps-places-api", "success30d": 99.36, "lastHour": 98.01, "avgLatencyS": 0.84, "sourceUrl": "https://www.scrapingdog.com/status/apis/google-maps-places-api/" },
+    { "page": "google-finance-api", "success30d": 99.56, "lastHour": 100.00, "avgLatencyS": 0.98, "sourceUrl": "https://www.scrapingdog.com/status/apis/google-finance-api/" },
+    { "page": "google-ai-mode-api", "success30d": 96.20, "lastHour": 99.84, "avgLatencyS": 8.29, "sourceUrl": "https://www.scrapingdog.com/status/apis/google-ai-mode-api/" },
+    { "page": "chatgpt-scraper-api", "success30d": null, "note": "No traffic in this window", "sourceUrl": "https://www.scrapingdog.com/status/apis/chatgpt-scraper-api/" },
+    { "page": "amazon-search-api", "variant": "default (no postal_code)", "success30d": 99.48, "lastHour": 99.72, "avgLatencyS": 2.89, "sourceUrl": "https://www.scrapingdog.com/status/apis/amazon-search-api/" },
+    { "page": "flipkart-search-api", "success30d": 99.97, "lastHour": 100.00, "avgLatencyS": 2.14, "sourceUrl": "https://www.scrapingdog.com/status/apis/flipkart-search-api/" },
+    { "page": "blinkit-search-api", "success30d": 97.72, "lastHour": 100.00, "avgLatencyS": 4.09, "sourceUrl": "https://www.scrapingdog.com/status/apis/blinkit-search-api/" },
+    { "page": "swiggy-instamart-search-api", "success30d": 80.13, "lastHour": 100.00, "avgLatencyS": 3.91, "sourceUrl": "https://www.scrapingdog.com/status/apis/swiggy-instamart-search-api/" },
+    { "page": "youtube-search-api", "success30d": 98.52, "lastHour": 98.91, "avgLatencyS": 1.55, "sourceUrl": "https://www.scrapingdog.com/status/apis/youtube-search-api/" },
+    { "page": "bing-search-api", "success30d": 98.92, "lastHour": 100.00, "avgLatencyS": 1.06, "sourceUrl": "https://www.scrapingdog.com/status/apis/bing-search-api/" },
+    { "page": "google-shopping-api", "variant": "advance", "success30d": null, "note": "NOT VERIFIED - metrics did not load", "sourceUrl": "https://www.scrapingdog.com/status/apis/google-shopping-api/" }
+  ]
+}
